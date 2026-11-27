@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="Rootsware diseña y desarrolla software a medida, plataformas web y Moodle, tiendas WooCommerce y aplicaciones para empresas e instituciones.">
+  <title>Rootsware — Tecnología hecha para lo que necesitas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #59665f;
+      --green: #276b4a;
+      --green-dark: #1d5038;
+      --green-soft: #e8f0e9;
+      --paper: #f6f7f3;
+      --white: #fff;
+      --line: #dce3dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .contact a:focus-visible,
+    .site-footer a:focus-visible {
+      outline-color: #b7e5c4;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(23, 35, 29, .08);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: -.055em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: .92rem;
+      font-weight: 550;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .nav-links .nav-contact {
+      padding: 10px 17px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+    }
+
+    .nav-links .nav-contact:hover {
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0 104px;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -130px;
+      right: -160px;
+      width: 590px;
+      height: 590px;
+      border: 1px solid rgba(39, 107, 74, .11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 50px rgba(39, 107, 74, .025), 0 0 0 100px rgba(39, 107, 74, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: #75a683;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 740px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 7vw, 5.6rem);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: 1.13rem;
+      line-height: 1.75;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 21px;
+      border: 1px solid var(--green);
+      border-radius: 7px;
+      background: var(--green);
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button-outline {
+      border-color: #aab9ad;
+      background: transparent;
+      color: var(--green-dark);
+    }
+
+    .button-outline:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .button .arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 48px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero-note::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5d9870;
+      content: "";
+    }
+
+    .section {
+      padding: 94px 0;
+    }
+
+    .services {
+      background: var(--white);
+    }
+
+    .section-heading {
+      max-width: 610px;
+      margin-bottom: 40px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4vw, 3.35rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.12;
+    }
+
+    .section-heading > p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      min-height: 220px;
+      padding: 26px 25px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .service-number {
+      display: block;
+      margin-bottom: 31px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .service-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.65;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: start;
+      gap: 90px;
+    }
+
+    .about .section-heading {
+      margin: 0;
+    }
+
+    .about-copy {
+      padding-top: 10px;
+    }
+
+    .about-copy p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .approach {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 27px;
+    }
+
+    .approach span {
+      padding: 8px 12px;
+      border: 1px solid #d5e2d7;
+      border-radius: 5px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .contact {
+      padding: 78px 0;
+      background: #1d5038;
+      color: var(--white);
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .contact .eyebrow {
+      color: #c4dfca;
+    }
+
+    .contact .eyebrow::before {
+      background: #a4cbaa;
+    }
+
+    .contact h2 {
+      max-width: 600px;
+      margin-bottom: 12px;
+    }
+
+    .contact p:not(.eyebrow) {
+      max-width: 560px;
+      margin-bottom: 0;
+      color: #d6e4da;
+    }
+
+    .button-light {
+      flex: 0 0 auto;
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--green-dark);
+    }
+
+    .button-light:hover {
+      background: #edf4ee;
+    }
+
+    .site-footer {
+      padding: 23px 0;
+      background: #173d2c;
+      color: #d6e4da;
+      font-size: .85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    .footer-links a {
+      color: #d6e4da;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-email {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer-email:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 5px;
+      background: var(--white);
+      color: var(--green-dark);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .brand {
+      letter-spacing: -.04em;
+    }
+
+    .intro {
+      background: #edf2eb;
+    }
+
+    .intro-inner {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: start;
+      gap: 80px;
+    }
+
+    .intro-inner .section-heading {
+      margin: 0;
+    }
+
+    .intro-copy {
+      max-width: 600px;
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .intro-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .service-card .service-number {
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      margin-bottom: 18px;
+    }
+
+    .service-card .service-focus {
+      margin-top: auto;
+      margin-bottom: 0;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--green-dark);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .approach-section {
+      background: #edf2eb;
+    }
+
+    .approach-intro {
+      max-width: 740px;
+      margin-bottom: 38px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .approach-item {
+      padding-top: 19px;
+      border-top: 1px solid #bdcfc0;
+    }
+
+    .approach-item h3 {
+      margin-bottom: 9px;
+      font-size: 1.06rem;
+    }
+
+    .approach-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .process {
+      background: var(--white);
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: process;
+    }
+
+    .process-step {
+      position: relative;
+      padding: 20px 0 0;
+      border-top: 1px solid #aebfb1;
+    }
+
+    .process-step::before {
+      display: block;
+      margin-bottom: 25px;
+      color: var(--green);
+      content: counter(process, decimal-leading-zero);
+      counter-increment: process;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-style: italic;
+    }
+
+    .process-step h3 {
+      margin-bottom: 10px;
+      font-size: 1.04rem;
+    }
+
+    .process-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .about {
+      gap: 70px;
+    }
+
+    .faq {
+      background: var(--white);
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px;
+    }
+
+    .faq-layout .section-heading {
+      margin: 0;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-list summary {
+      position: relative;
+      padding: 21px 34px 21px 0;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 650;
+      list-style: none;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      position: absolute;
+      top: 20px;
+      right: 3px;
+      color: var(--green);
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .faq-list details[open] summary::after {
+      content: "−";
+    }
+
+    .faq-list details p {
+      max-width: 650px;
+      margin: -4px 0 20px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 40px, 600px);
+      }
+
+      .nav {
+        min-height: 0;
+        flex-wrap: wrap;
+        padding-block: 14px;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+        font-size: .86rem;
+      }
+
+      .hero {
+        padding: 76px 0 80px;
+      }
+
+      .hero::after {
+        top: -120px;
+        right: -360px;
+      }
+
+      .hero-copy {
+        font-size: 1.04rem;
+      }
+
+      .hero-note {
+        margin-top: 36px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-card {
+        min-height: 205px;
+        padding: 22px;
+      }
+
+      .intro-inner,
+      .about {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .process-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .contact {
+        padding: 66px 0;
+      }
+
+      .contact-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 27px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: calc(100% - 36px);
+      }
+
+      .brand {
+        font-size: 1.1rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        column-gap: 17px;
+        row-gap: 12px;
+      }
+
+      .nav-links .nav-contact {
+        padding: 8px 12px;
+        font-size: .86rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 15vw, 4.1rem);
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-list {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .service-card {
+        min-height: 0;
+      }
+
+      .service-number {
+        margin-bottom: 20px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Rootsware, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rootsware</span>
+      </a>
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#nosotros">Sobre Rootsware</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-contact" href="mailto:hola@rootsware.cl">Hablemos de tu proyecto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <p class="eyebrow">Desarrollo de software a medida</p>
+        <h1 id="hero-title">Tecnología hecha para <span>lo que necesitas.</span></h1>
+        <p class="hero-copy">Transformamos necesidades, ideas y procesos en soluciones digitales diseñadas para cada organización. Podemos acompañarte desde la definición de la solución y su planificación técnica hasta el desarrollo y la puesta en marcha.</p>
+        <div class="hero-actions">
+          <a class="button" href="mailto:hola@rootsware.cl">
+            Conversemos sobre tu proyecto <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="button button-outline" href="#servicios">Conoce nuestros servicios</a>
+        </div>
+        <p class="hero-note">Cada proyecto parte por comprender el problema y a las personas que usarán la solución.</p>
+      </div>
+    </section>
+
+    <section class="section intro" aria-labelledby="intro-title">
+      <div class="wrap intro-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Soluciones digitales</p>
+          <h2 id="intro-title">Soluciones digitales con sentido práctico</h2>
+        </div>
+        <div class="intro-copy">
+          <p>Cada organización tiene procesos, desafíos y objetivos distintos. Por eso, en Rootsware creamos herramientas ajustadas a ese contexto, en lugar de partir de una solución genérica.</p>
+          <p>En cada proyecto ponemos atención tanto a la experiencia de uso como a las decisiones técnicas que sostienen el producto, para que la solución responda a una necesidad real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="services-title">En qué podemos ayudarte</h2>
+          <p>Rootsware participa en distintas etapas de la creación y mejora de soluciones digitales, de acuerdo con lo que cada proyecto necesita.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">01</span>
+            <h3>Software a medida</h3>
+            <p>Desarrollamos sistemas, plataformas y herramientas digitales adaptadas a procesos y necesidades específicas. Pueden ayudar a ordenar información, automatizar tareas o facilitar el trabajo diario.</p>
+            <p class="service-focus">Una herramienta pensada para tu forma de trabajar.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">02</span>
+            <h3>Arquitectura y desarrollo de software</h3>
+            <p>Definimos la estructura técnica de una solución y desarrollamos sus componentes. Consideramos mantenibilidad, seguridad, integración con otros sistemas y posibilidades de evolución, según los requerimientos del proyecto.</p>
+            <p class="service-focus">Buenas decisiones técnicas desde la base.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">03</span>
+            <h3>Desarrollo web</h3>
+            <p>Diseñamos y desarrollamos sitios y plataformas web funcionales, accesibles desde distintos dispositivos y preparados para responder a los objetivos del proyecto.</p>
+            <p class="service-focus">Experiencias web claras y funcionales.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">04</span>
+            <h3>Moodle y plataformas de aprendizaje</h3>
+            <p>Instalamos, configuramos, personalizamos y evolucionamos plataformas Moodle para cursos, capacitación y formación en línea. Adaptamos la plataforma a las necesidades de contenidos, participantes y administración.</p>
+            <p class="service-focus">Un espacio de aprendizaje configurado para tu comunidad.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">05</span>
+            <h3>E-commerce con WooCommerce</h3>
+            <p>Implementamos y personalizamos tiendas en línea con WooCommerce. La solución puede organizar el catálogo, presentar productos y apoyar la gestión de ventas por internet, de acuerdo con las necesidades del negocio.</p>
+            <p class="service-focus">Tu catálogo y tus ventas en un canal digital.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">06</span>
+            <h3>Aplicaciones</h3>
+            <p>Desarrollamos aplicaciones para convertir servicios, procesos o ideas en herramientas digitales útiles para las personas que las utilizarán. El alcance y las tecnologías se definen según cada proyecto.</p>
+            <p class="service-focus">De una necesidad concreta a una herramienta digital.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section approach-section" id="enfoque" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Nuestro enfoque</p>
+          <h2 id="approach-title">La tecnología parte por entender el desafío</h2>
+          <p class="approach-intro">No partimos eligiendo una tecnología al azar. Primero buscamos entender qué se necesita resolver, quién usará la solución y cómo se integra con la forma de trabajar de la organización. Con ese contexto, definimos un camino técnico y un alcance apropiado.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-item">
+            <h3>Comprender el contexto</h3>
+            <p>Conocemos el proceso, las personas usuarias y el problema que se quiere abordar.</p>
+          </article>
+          <article class="approach-item">
+            <h3>Diseñar una solución adecuada</h3>
+            <p>Definimos funcionalidades y decisiones técnicas según las necesidades del proyecto.</p>
+          </article>
+          <article class="approach-item">
+            <h3>Construir y evolucionar</h3>
+            <p>Desarrollamos la solución con espacio para ajustes y mejoras futuras.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="proceso" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 id="process-title">Un proceso claro, de principio a fin</h2>
+          <p>Avanzamos con objetivos y decisiones conversadas en cada etapa del proyecto.</p>
+        </div>
+        <ol class="process-list">
+          <li class="process-step">
+            <h3>Conversación inicial</h3>
+            <p>Conocemos la idea, el contexto y la necesidad que origina el proyecto.</p>
+          </li>
+          <li class="process-step">
+            <h3>Definición del alcance</h3>
+            <p>Acordamos objetivos, funcionalidades prioritarias y criterios técnicos antes de avanzar.</p>
+          </li>
+          <li class="process-step">
+            <h3>Diseño y desarrollo</h3>
+            <p>Construimos la solución de manera progresiva, revisando decisiones y avances durante el trabajo.</p>
+          </li>
+          <li class="process-step">
+            <h3>Puesta en marcha y continuidad</h3>
+            <p>Preparamos la solución para su uso y podemos conversar sobre soporte, ajustes o nuevas etapas según lo que requiera el proyecto.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="section-heading">
+          <p class="eyebrow">Sobre Rootsware</p>
+          <h2 id="about-title">Software construido con criterio y cercanía</h2>
+        </div>
+        <div class="about-copy">
+          <p>Rootsware es una empresa de software enfocada en crear soluciones a medida para empresas e instituciones.</p>
+          <p>Combinamos conocimiento técnico con atención al contexto de cada organización y comunicación directa durante el desarrollo. Así, las decisiones sobre la solución se conversan con claridad y se relacionan con las necesidades que busca atender.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Antes de empezar</h2>
+          <p>Algunas respuestas para orientarte al pensar en un proyecto.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>¿Qué tipo de proyectos desarrolla Rootsware?</summary>
+            <p>Trabajamos en software a medida, desarrollo web, arquitectura de software, Moodle, WooCommerce y aplicaciones. El alcance se define según la necesidad de cada proyecto.</p>
+          </details>
+          <details>
+            <summary>¿Puedo consultar con una idea que todavía no está completamente definida?</summary>
+            <p>Sí. Una conversación inicial ayuda a entender la necesidad y explorar posibles alcances para la solución.</p>
+          </details>
+          <details>
+            <summary>¿Rootsware trabaja con Moodle y WooCommerce?</summary>
+            <p>Sí. Ofrecemos implementación y personalización de Moodle, y desarrollo de tiendas en línea con WooCommerce.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se define el costo de un proyecto?</summary>
+            <p>Depende del alcance, las funcionalidades, las integraciones y otros requerimientos. Escríbenos para conversar sobre tu necesidad.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contact-title">¿Qué te gustaría resolver con tecnología?</h2>
+          <p>Cuéntanos sobre tu idea, el proceso que quieres mejorar o la herramienta que necesitas. Podemos conversar y explorar un camino adecuado para tu proyecto.</p>
+        </div>
+        <a class="button button-light" href="mailto:hola@rootsware.cl">
+          Escribir a Rootsware <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Rootsware — Software y soluciones digitales a medida.</p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="footer-email" href="mailto:hola@rootsware.cl">hola@rootsware.cl</a>
+    </div>
+  </footer>
+</body>
+</html>
