@@ -332,10 +332,6 @@
       50% { scale: 1.04; }
     }
 
-    @keyframes marquee {
-      to { translate: -50% 0; }
-    }
-
     @keyframes parallax-drift {
       from { translate: 0 0; }
       to { translate: 0 -70px; }
@@ -849,33 +845,6 @@
       font-family: var(--serif);
       font-size: .9rem;
       font-style: italic;
-    }
-
-    .marquee {
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--pale);
-    }
-
-    .marquee-track {
-      width: max-content;
-      display: flex;
-      padding-block: 12px;
-      animation: marquee 32s linear infinite;
-    }
-
-    .marquee:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    .marquee-group {
-      padding-right: 48px;
-      color: var(--forest);
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-style: italic;
-      white-space: nowrap;
     }
 
     .section {
@@ -1863,13 +1832,6 @@
         </div>
       </div>
     </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-group">Cercanía · Claridad · Simplicidad · Durabilidad ·</span>
-        <span class="marquee-group">Cercanía · Claridad · Simplicidad · Durabilidad ·</span>
-      </div>
-    </div>
 
     <section class="section intro" aria-labelledby="intro-title">
       <div class="wrap intro-inner">
