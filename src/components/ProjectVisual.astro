@@ -1,0 +1,144 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { asset } from '../data/site.js';
+
+interface Props {
+  /** Ruta dentro de public/, p. ej. images/software-rehabilitacion.webp */
+  image: string;
+  alt: string;
+  variant: 'rehabilitacion' | 'medico' | 'movil' | 'moodle' | 'infraestructura';
+  caption?: string;
+}
+
+const {
+  image,
+  alt,
+  variant,
+  caption = 'Espacio reservado para captura del proyecto · Vista ilustrativa',
+} = Astro.props;
+
+// Si el archivo existe en public/images, se muestra automáticamente.
+// Si no, se conserva el espacio ilustrativo sin enlaces rotos.
+const hasImage = existsSync(resolve(process.cwd(), 'public', image));
+const src = asset(image);
+---
+
+<figure class:list={['project-visual', `project-visual--${variant}`]}>
+  <div class="project-frame">
+    {
+      hasImage ? (
+        <img class="project-image" src={src} alt={alt} loading="lazy" decoding="async" />
+      ) : (
+        <div class="mock" aria-hidden="true">
+          {variant === 'rehabilitacion' && (
+            <div class="mock-window">
+              <div class="mock-bar">
+                <i></i><i></i><i></i><span>gestión de centro</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-side">
+                  <span class="mock-side-title"></span>
+                  <span class="mock-line w80"></span>
+                  <span class="mock-line w60"></span>
+                  <span class="mock-line w70"></span>
+                  <span class="mock-line w50"></span>
+                </div>
+                <div class="mock-main">
+                  <div class="mock-heading">
+                    <span>Planes y sesiones</span>
+                    <span class="mock-pill">vista general</span>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-row"><span class="mock-square"></span><span class="mock-line w46"></span><span class="mock-line w24"></span></div>
+                    <div class="mock-row"><span class="mock-square"></span><span class="mock-line w58"></span><span class="mock-line w20"></span></div>
+                    <div class="mock-row"><span class="mock-square"></span><span class="mock-line w40"></span><span class="mock-line w28"></span></div>
+                    <div class="mock-row"><span class="mock-square"></span><span class="mock-line w52"></span><span class="mock-line w22"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {variant === 'medico' && (
+            <div class="mock-window">
+              <div class="mock-bar">
+                <i></i><i></i><i></i><span>operación del centro</span>
+              </div>
+              <div class="mock-body mock-body--stack">
+                <div class="mock-cards">
+                  <div class="mock-card"><span class="mock-card-label"></span><span class="mock-card-bar"></span></div>
+                  <div class="mock-card"><span class="mock-card-label"></span><span class="mock-card-bar short"></span></div>
+                  <div class="mock-card"><span class="mock-card-label"></span><span class="mock-card-bar"></span></div>
+                </div>
+                <div class="mock-timeline">
+                  <div class="mock-timeline-title"></div>
+                  <div class="mock-event"><i></i><span class="mock-line w44"></span><span class="mock-line w18"></span></div>
+                  <div class="mock-event"><i></i><span class="mock-line w56"></span><span class="mock-line w22"></span></div>
+                  <div class="mock-event"><i></i><span class="mock-line w38"></span><span class="mock-line w16"></span></div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {variant === 'movil' && (
+            <div class="mock-phone">
+              <div class="mock-phone-notch"></div>
+              <div class="mock-phone-head">
+                <span class="mock-phone-avatar"></span>
+                <span class="mock-line w40"></span>
+              </div>
+              <div class="mock-phone-card wide"><span class="mock-card-label"></span><span class="mock-card-bar"></span></div>
+              <div class="mock-phone-card"><span class="mock-line w70"></span><span class="mock-line w46"></span></div>
+              <div class="mock-phone-card"><span class="mock-line w60"></span><span class="mock-line w34"></span></div>
+              <div class="mock-phone-nav"><i></i><i></i><i></i><i></i></div>
+            </div>
+          )}
+
+          {variant === 'moodle' && (
+            <div class="mock-window">
+              <div class="mock-bar">
+                <i></i><i></i><i></i><span>aulas virtuales</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-side mock-side--course">
+                  <span class="mock-side-title"></span>
+                  <span class="mock-line w80"></span>
+                  <span class="mock-line w66"></span>
+                  <span class="mock-line w72"></span>
+                </div>
+                <div class="mock-main">
+                  <div class="mock-crumb">Cursos / Módulo 01 / Recursos</div>
+                  <div class="mock-heading"><span>Contenido del curso</span></div>
+                  <div class="mock-resources">
+                    <div class="mock-resource"><span class="mock-square"></span><span class="mock-line w56"></span></div>
+                    <div class="mock-resource"><span class="mock-square"></span><span class="mock-line w44"></span></div>
+                    <div class="mock-resource"><span class="mock-square"></span><span class="mock-line w62"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {variant === 'infraestructura' && (
+            <div class="mock-diagram">
+              <div class="mock-diagram-row">
+                <div class="mock-step"><span>Dominio y DNS</span></div>
+                <div class="mock-connector"></div>
+                <div class="mock-step"><span>Servidor</span></div>
+                <div class="mock-connector"></div>
+                <div class="mock-step"><span>Aplicación</span></div>
+              </div>
+              <div class="mock-diagram-lower">
+                <div class="mock-step small"><span>Entornos</span></div>
+                <div class="mock-step small"><span>Correo</span></div>
+                <div class="mock-step small"><span>Respaldo</span></div>
+              </div>
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+  <figcaption>{hasImage ? alt : caption}</figcaption>
+</figure>

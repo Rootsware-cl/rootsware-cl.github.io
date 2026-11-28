@@ -1,65 +1,30 @@
-# 🌱 Rootsware
+# Rootsware
 
-### Tecnología hecha para lo que necesitas.
+**Software e infraestructura para necesidades reales.**
 
-Rootsware crea software y soluciones digitales a medida para empresas e instituciones. Transformamos ideas, necesidades y procesos en herramientas pensadas para las personas que las usan y para la forma en que cada organización trabaja.
+Rootsware desarrolla software para centros de salud y rehabilitación, aplicaciones móviles, aulas
+virtuales, tiendas en línea y plataformas web. También configura y mantiene la infraestructura que
+hace funcionar esos servicios: dominios, DNS, correo, servidores, despliegues y entornos.
 
-Desde la definición de una solución hasta su desarrollo y puesta en marcha, combinamos conocimiento técnico con una comunicación clara y cercana.
+El sitio explica qué problemas puede resolver Rootsware, en qué áreas trabaja y cómo iniciar una
+conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
 
----
+## Identidad visual
 
-## ✨ Qué hacemos
+- Fondo marfil (`#f7f4eb`) y blanco cálido (`#fffdf7`).
+- Verde bosque (`#143b2e`) como color principal y verde pálido (`#e6eee3`) para superficies.
+- Lima (`#d2eb7b`) en acentos pequeños y terracota (`#a6533b`) en etiquetas.
+- Tipografía del sistema: sans para interfaz y serif local para el acento editorial.
+- Marca propia en SVG: una estructura que se ramifica y termina en módulos.
+- El wordmark del navbar alterna variantes tipográficas letra por letra, con `aria-label="Rootsware"` fijo y sin animación si el sistema pide movimiento reducido.
+- Sin fuentes externas, sin APIs externas y sin JavaScript del lado del cliente.
 
-### Software a medida
-Desarrollamos sistemas y herramientas digitales que responden a las necesidades y procesos de cada organización.
+Todos los valores están definidos como variables CSS en `src/styles/global.css`.
 
-### Arquitectura y desarrollo de software
-Diseñamos y construimos soluciones con atención a su estructura, mantenimiento y capacidad de evolucionar.
+## Stack
 
-### Desarrollo web
-Creamos sitios y plataformas web funcionales, accesibles desde distintos dispositivos y alineados con los objetivos de cada proyecto.
-
-### Moodle y plataformas de aprendizaje
-Implementamos y personalizamos plataformas para cursos, capacitación y experiencias de aprendizaje en línea.
-
-### E-commerce con WooCommerce
-Creamos y adaptamos tiendas en línea para organizar catálogos y ofrecer productos por internet.
-
-### Aplicaciones
-Convertimos ideas, servicios y procesos en herramientas digitales útiles para quienes las necesitan.
-
----
-
-## 🧭 Cómo trabajamos
-
-1. **Conversamos:** entendemos la necesidad, el contexto y a las personas que usarán la solución.
-2. **Definimos:** acordamos objetivos, funcionalidades prioritarias y alcance.
-3. **Desarrollamos:** construimos la solución y revisamos los avances durante el proceso.
-4. **Ponemos en marcha:** preparamos la herramienta para su uso y conversamos sobre próximos pasos.
-
----
-
-## 💡 Nuestro enfoque
-
-Cada proyecto parte por comprender el desafío. A partir de ahí, definimos una solución adecuada y tomamos decisiones técnicas pensando en su uso real y en cómo podrá evolucionar.
-
----
-
-## 📬 Hablemos de tu proyecto
-
-¿Tienes una idea, un proceso que quieres mejorar o una herramienta que necesitas?
-
-**[Escríbenos](mailto:hola@rootsware.cl)** y conversemos.
-
----
-
-<sub>Rootsware — Software y soluciones digitales a medida.</sub>
-
----
-
-## 🛠️ Desarrollo y publicación
-
-El sitio está construido con **Astro** (`output: "static"`) y **Tailwind CSS** como dependencia de desarrollo. No hay JavaScript del lado del cliente ni servicios externos.
+Astro con salida estática (`output: 'static'`) y Tailwind CSS instalado localmente como dependencia
+de desarrollo. No hay renderizado en servidor, middleware, endpoints ni backend.
 
 ```bash
 npm install
@@ -68,6 +33,36 @@ npm run build    # genera la versión estática en dist/
 npm run preview  # revisa dist/ localmente
 ```
 
-`astro.config.mjs` publica en `/` por defecto, que es lo correcto para `rootsware-cl.github.io` o un dominio propio. Si el sitio se publica bajo la ruta de un repositorio de proyecto, define `BASE_PATH=/nombre-del-repo` (el workflow de GitHub Pages lo calcula automáticamente). Para un dominio propio, ajusta `SITE_URL` o edita `site` en `astro.config.mjs`.
+El correo y los enlaces de navegación se centralizan en `src/data/site.js`.
 
-La publicación se realiza con el workflow `.github/workflows/deploy.yml` al hacer push a `main`.
+## Reemplazar las capturas ilustrativas
+
+La sección «Soluciones en contexto» usa espacios ilustrativos hechos con CSS mientras no existan
+capturas reales. `src/components/ProjectVisual.astro` detecta automáticamente si el archivo está
+presente en `public/images/`: si existe, muestra la imagen; si no, mantiene el placeholder sin
+enlaces rotos. No hay que editar el componente.
+
+Nombres de archivo esperados:
+
+| Archivo en `public/images/` | Sección |
+| --- | --- |
+| `software-rehabilitacion.webp` | Software para centros de rehabilitación |
+| `software-centro-medico.webp` | Software para centros médicos |
+| `app-movil.webp` | Aplicaciones móviles |
+| `aula-virtual-moodle.webp` | Aulas virtuales con Moodle |
+| `infraestructura.webp` | Infraestructura y arquitectura cloud |
+
+Las imágenes se renderizan con `object-fit: cover` y texto alternativo descriptivo definido en
+`src/pages/index.astro`. Las leyendas actuales dicen «Espacio reservado para captura del proyecto ·
+Vista ilustrativa» y se reemplazan solas al agregar el archivo.
+
+## Publicación en GitHub Pages
+
+El repositorio es `Rootsware-cl/rootsware-cl.github.io`, por lo que la ruta base es `/`.
+`astro.config.mjs` calcula la base desde `GITHUB_REPOSITORY`; si el sitio se publica bajo un
+repositorio de proyecto, el workflow define `BASE_PATH=/nombre-del-repositorio` automáticamente.
+El helper `asset()` de `src/data/site.js` usa `import.meta.env.BASE_URL` para los recursos locales, así que funcionan con cualquier base.
+
+El workflow `.github/workflows/deploy.yml` compila y publica `dist/` al hacer push a `main` (o
+manualmente desde Actions). No se requiere configuración adicional en GitHub Pages más que tener
+el origen en «GitHub Actions».

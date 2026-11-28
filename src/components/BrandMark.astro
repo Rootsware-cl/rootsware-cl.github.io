@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<!-- Marca própria: una estructura que se ramifica y termina en módulos. -->
+<svg
+  class:list={['brand-mark', className]}
+  viewBox="0 0 44 44"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M22 39V23M22 23 9.5 12.5M22 23l12.5-10.5M22 29l-9-7M22 29l9-7"
+    stroke="currentColor"
+    stroke-width="2.1"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  ></path>
+  <rect x="5" y="6" width="9" height="9" rx="1" fill="currentColor" opacity="0.28"></rect>
+  <rect x="30" y="6" width="9" height="9" rx="1" fill="currentColor"></rect>
+  <rect x="2" y="19" width="7" height="7" rx="1" fill="currentColor" opacity="0.55"></rect>
+  <rect x="35" y="19" width="7" height="7" rx="1" fill="currentColor" opacity="0.55"></rect>
+  <rect x="18" y="36" width="8" height="6" rx="1" fill="currentColor"></rect>
+</svg>

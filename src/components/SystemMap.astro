@@ -1,0 +1,59 @@
+---
+// Composición gráfica propia: una base común y ramas que representan distintas soluciones.
+// Es decorativa; el contenido equivalente está en el texto de la portada.
+---
+
+<div class="map-frame" aria-hidden="true">
+  <svg class="system-map" viewBox="0 0 620 540" fill="none" focusable="false">
+    <g class="map-grid">
+      <path d="M80 0V540M180 0V540M280 0V540M380 0V540M480 0V540M580 0V540" />
+      <path d="M0 80H620M0 180H620M0 280H620M0 380H620M0 480H620" />
+    </g>
+
+    <text class="map-kicker" x="40" y="54">BASE · ESTRUCTURA · CONEXIONES</text>
+
+    <g class="map-path">
+      <path d="M310 452V372" />
+      <path d="M120 372H500" />
+      <path d="M120 372V296M310 372V276M500 372V296" />
+      <path d="M310 276V218" />
+      <path d="M310 218H170V172M310 218H450V172" />
+    </g>
+
+    <g class="map-joints">
+      <rect x="304" y="366" width="12" height="12" rx="1" />
+      <rect x="114" y="366" width="12" height="12" rx="1" />
+      <rect x="494" y="366" width="12" height="12" rx="1" />
+      <rect x="304" y="212" width="12" height="12" rx="1" />
+      <rect x="164" y="166" width="12" height="12" rx="1" />
+      <rect x="444" y="166" width="12" height="12" rx="1" />
+    </g>
+
+    <g class="map-node">
+      <rect x="44" y="250" width="152" height="46" rx="2" />
+      <text class="map-node-label" x="120" y="278" text-anchor="middle">Rehabilitación</text>
+    </g>
+    <g class="map-node">
+      <rect x="234" y="230" width="152" height="46" rx="2" />
+      <text class="map-node-label" x="310" y="258" text-anchor="middle">Centro médico</text>
+    </g>
+    <g class="map-node">
+      <rect x="424" y="250" width="152" height="46" rx="2" />
+      <text class="map-node-label" x="500" y="278" text-anchor="middle">Aulas virtuales</text>
+    </g>
+    <g class="map-node">
+      <rect x="96" y="126" width="148" height="46" rx="2" />
+      <text class="map-node-label" x="170" y="154" text-anchor="middle">Apps móviles</text>
+    </g>
+    <g class="map-node">
+      <rect x="376" y="126" width="148" height="46" rx="2" />
+      <text class="map-node-label" x="450" y="154" text-anchor="middle">Tiendas en línea</text>
+    </g>
+
+    <g class="map-base">
+      <rect x="40" y="452" width="540" height="48" rx="2" />
+      <rect class="map-base-dot" x="60" y="470" width="8" height="8" rx="1" />
+      <text class="map-base-label" x="80" y="481">Dominio · DNS · servidores · despliegues</text>
+    </g>
+  </svg>
+</div>
