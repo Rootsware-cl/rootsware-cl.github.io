@@ -54,3 +54,20 @@ Cada proyecto parte por comprender el desafío. A partir de ahí, definimos una 
 ---
 
 <sub>Rootsware — Software y soluciones digitales a medida.</sub>
+
+---
+
+## 🛠️ Desarrollo y publicación
+
+El sitio está construido con **Astro** (`output: "static"`) y **Tailwind CSS** como dependencia de desarrollo. No hay JavaScript del lado del cliente ni servicios externos.
+
+```bash
+npm install
+npm run dev      # servidor local
+npm run build    # genera la versión estática en dist/
+npm run preview  # revisa dist/ localmente
+```
+
+`astro.config.mjs` publica en `/` por defecto, que es lo correcto para `rootsware-cl.github.io` o un dominio propio. Si el sitio se publica bajo la ruta de un repositorio de proyecto, define `BASE_PATH=/nombre-del-repo` (el workflow de GitHub Pages lo calcula automáticamente). Para un dominio propio, ajusta `SITE_URL` o edita `site` en `astro.config.mjs`.
+
+La publicación se realiza con el workflow `.github/workflows/deploy.yml` al hacer push a `main`.
