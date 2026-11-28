@@ -595,6 +595,7 @@ const faqs = [
 
         const chars = Array.from(wordmark.querySelectorAll('[data-char]'));
         const variants = ['Rootsware', 'ROOTsware', 'r00tsware', 'R00T5W4R3'];
+        const glyphs = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         const base = variants[0];
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         let timer;
@@ -603,24 +604,31 @@ const faqs = [
         const reset = () => {
           clearTimeout(timer);
           chars.forEach((char, i) => {
-            char.classList.remove('is-changing');
+            char.classList.remove('is-scrambling');
             char.textContent = base[i];
           });
         };
 
-        // Cambia una letra, espera un instante y pasa a la siguiente.
+        // Scramble breve por carácter: pasa por glifos y cae en la letra final.
         const type = (target, onDone) => {
           let i = 0;
           const step = () => {
             const char = chars[i];
-            char.classList.add('is-changing');
-            timer = setTimeout(() => {
-              char.textContent = target[i];
-              char.classList.remove('is-changing');
-              i += 1;
-              if (i < chars.length) timer = setTimeout(step, 110);
-              else if (onDone) timer = setTimeout(onDone, 3200);
-            }, 120);
+            let ticks = 0;
+            char.classList.add('is-scrambling');
+            const tick = () => {
+              if (ticks++ < 4) {
+                char.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                timer = setTimeout(tick, 42);
+              } else {
+                char.textContent = target[i];
+                char.classList.remove('is-scrambling');
+                i += 1;
+                if (i < chars.length) timer = setTimeout(step, 28);
+                else if (onDone) timer = setTimeout(onDone, 1600);
+              }
+            };
+            tick();
           };
           step();
         };
@@ -632,7 +640,7 @@ const faqs = [
 
         const start = () => {
           reset();
-          if (!reduce.matches) timer = setTimeout(cycle, 3600);
+          if (!reduce.matches) timer = setTimeout(cycle, 1800);
         };
 
         if (reduce.addEventListener) reduce.addEventListener('change', start);

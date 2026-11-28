@@ -170,11 +170,11 @@ ul {
 
 .wm-char {
   display: inline-block;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.12s ease;
 }
 
-.wm-char.is-changing {
-  opacity: 0.42;
+.wm-char.is-scrambling {
+  opacity: 0.72;
 }
 
 .nav-list {

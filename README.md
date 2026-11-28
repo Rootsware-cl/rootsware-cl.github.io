@@ -16,7 +16,7 @@ conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
 - Lima (`#d2eb7b`) en acentos pequeños y terracota (`#a6533b`) en etiquetas.
 - Tipografía del sistema: sans para interfaz y serif local para el acento editorial.
 - Marca propia en SVG: una estructura que se ramifica y termina en módulos.
-- El wordmark del navbar alterna variantes tipográficas letra por letra, con `aria-label="Rootsware"` fijo y sin animación si el sistema pide movimiento reducido.
+- El wordmark del navbar alterna variantes tipográficas con un scramble rápido tipo matrix, letra por letra, con `aria-label="Rootsware"` fijo y sin animación si el sistema pide movimiento reducido.
 - Sin fuentes externas, sin APIs externas y sin JavaScript del lado del cliente.
 
 Todos los valores están definidos como variables CSS en `src/styles/global.css`.
