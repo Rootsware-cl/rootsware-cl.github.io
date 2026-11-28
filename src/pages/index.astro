@@ -595,6 +595,7 @@ const faqs = [
 
         const chars = Array.from(wordmark.querySelectorAll('[data-char]'));
         const variants = ['Rootsware', 'ROOTsware', 'r00tsware', 'R00T5W4R3'];
+        const holds = { Rootsware: 1500, ROOTsware: 420, r00tsware: 420, R00T5W4R3: 560 };
         const glyphs = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         const base = variants[0];
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -609,28 +610,38 @@ const faqs = [
           });
         };
 
-        // Scramble breve por carácter: pasa por glifos y cae en la letra final.
+        // Scramble matrix en paralelo: glifos breves y caída simultánea a la variante.
         const type = (target, onDone) => {
-          let i = 0;
-          const step = () => {
-            const char = chars[i];
-            let ticks = 0;
-            char.classList.add('is-scrambling');
-            const tick = () => {
-              if (ticks++ < 4) {
-                char.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-                timer = setTimeout(tick, 42);
+          let elapsed = 0;
+          const state = chars.map((char, i) => ({ char, target: target[i], delay: i * 14, ticks: 0 }));
+          const frame = () => {
+            elapsed += 30;
+            let active = false;
+
+            state.forEach((item) => {
+              if (elapsed < item.delay) {
+                active = true;
+              } else if (item.ticks < 3) {
+                item.char.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                item.char.classList.add('is-scrambling');
+                item.ticks += 1;
+                active = true;
               } else {
-                char.textContent = target[i];
-                char.classList.remove('is-scrambling');
-                i += 1;
-                if (i < chars.length) timer = setTimeout(step, 28);
-                else if (onDone) timer = setTimeout(onDone, 1600);
+                const changed =
+                  item.char.textContent !== item.target ||
+                  item.char.classList.contains('is-scrambling');
+                item.char.textContent = item.target;
+                if (changed) {
+                  item.char.classList.remove('is-scrambling');
+                  active = true;
+                }
               }
-            };
-            tick();
+            });
+
+            if (active) timer = setTimeout(frame, 30);
+            else if (onDone) timer = setTimeout(onDone, holds[target] || 600);
           };
-          step();
+          frame();
         };
 
         const cycle = () => {
@@ -640,7 +651,7 @@ const faqs = [
 
         const start = () => {
           reset();
-          if (!reduce.matches) timer = setTimeout(cycle, 1800);
+          if (!reduce.matches) timer = setTimeout(cycle, holds[base]);
         };
 
         if (reduce.addEventListener) reduce.addEventListener('change', start);
