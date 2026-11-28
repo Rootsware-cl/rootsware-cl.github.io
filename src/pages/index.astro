@@ -610,10 +610,19 @@ const faqs = [
           });
         };
 
-        // Scramble matrix en paralelo: glifos breves y caída simultánea a la variante.
+        // Solo se animan las posiciones que cambian; el resto permanece intacto.
         const type = (target, onDone) => {
+          const pending = chars
+            .map((char, i) => ({ char, i, target: target[i] }))
+            .filter((item) => item.char.textContent !== item.target);
+
+          if (!pending.length) {
+            timer = setTimeout(onDone, holds[target] || 600);
+            return;
+          }
+
           let elapsed = 0;
-          const state = chars.map((char, i) => ({ char, target: target[i], delay: i * 14, ticks: 0 }));
+          const state = pending.map((item, j) => ({ ...item, delay: j * 22, ticks: 0 }));
           const frame = () => {
             elapsed += 30;
             let active = false;
