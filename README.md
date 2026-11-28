@@ -64,5 +64,11 @@ repositorio de proyecto, el workflow define `BASE_PATH=/nombre-del-repositorio` 
 El helper `asset()` de `src/data/site.js` usa `import.meta.env.BASE_URL` para los recursos locales, así que funcionan con cualquier base.
 
 El workflow `.github/workflows/deploy.yml` compila y publica `dist/` al hacer push a `main` (o
-manualmente desde Actions). No se requiere configuración adicional en GitHub Pages más que tener
-el origen en «GitHub Actions».
+manualmente desde Actions). Para eso, el origen de GitHub Pages debe ser «GitHub Actions».
+
+El repositorio también está preparado para la configuración actual de Pages («Deploy from a
+branch»): `npm run build` genera `dist/` y `scripts/copy-to-root.mjs` sincroniza esa misma salida en
+la raíz (`index.html`, `_astro/`, `favicon.svg`, `images/` y `.nojekyll`). Así, `README.md` deja de
+mostrarse como portada. Tras cada cambio, ejecuta `npm run build` y confirma esos archivos junto con
+las fuentes. Si más adelante cambias el origen a «GitHub Actions», el workflow publica `dist/` y la
+copia de la raíz no interfiere.
