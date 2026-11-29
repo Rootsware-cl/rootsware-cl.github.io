@@ -39,7 +39,8 @@ El correo y los enlaces de navegación se centralizan en `src/data/site.js`.
 
 ## Reemplazar las capturas ilustrativas
 
-El portafolio «Experiencia en proyectos» y la sección «Soluciones en contexto» usan espacios
+El portafolio «Experiencia en proyectos» muestra las capturas en un carrusel con flechas, puntos y un
+botón «Expandir» que abre una vista ampliada. La sección «Soluciones en contexto» usa espacios
 ilustrativos hechos con CSS mientras no existan capturas reales. `src/components/ProjectVisual.astro`
 detecta automáticamente si el archivo está presente en `public/images/`: si existe, muestra la
 imagen; si no, mantiene el placeholder sin enlaces rotos. No hay que editar el componente.
@@ -48,7 +49,10 @@ Nombres de archivo esperados:
 
 | Archivo en `public/images/` | Sección |
 | --- | --- |
-| `software-rehabilitacion.webp` | Software para centros de rehabilitación |
+| `software-rehabilitacion.webp` | Captura 1 del carrusel de rehabilitación |
+| `software-rehabilitacion-2.webp` | Captura 2 del carrusel de rehabilitación |
+| `software-rehabilitacion-3.webp` | Captura 3 del carrusel de rehabilitación |
+| `software-rehabilitacion-4.webp` | Captura 4 del carrusel de rehabilitación |
 | `software-centro-medico.webp` | Software para centros médicos |
 | `app-movil.webp` | Aplicaciones móviles |
 | `aula-virtual-moodle.webp` | Aulas virtuales con Moodle |
@@ -56,9 +60,9 @@ Nombres de archivo esperados:
 
 Las imágenes se renderizan con `object-fit: cover` y texto alternativo descriptivo definido en
 `src/pages/index.astro`. Las leyendas dicen «Captura del proyecto próximamente · Vista ilustrativa»
-mientras no existe el archivo; al agregarlo, se muestra el texto alternativo como leyenda. La captura
-de rehabilitación ya está incluida como `public/images/software-rehabilitacion.webp`; la de centro
-médico sigue en espera. La carpeta original de capturas se ignora en Git y no se publica.
+mientras no existe el archivo; al agregarlo, se muestra el texto alternativo como leyenda. Las cuatro
+capturas de rehabilitación ya están incluidas en `public/images/`; la de centro médico sigue en
+espera. La carpeta original de capturas se ignora en Git y no se publica.
 
 ## Publicación en GitHub Pages
 

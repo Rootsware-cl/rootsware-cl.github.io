@@ -43,16 +43,21 @@ const experience = [
     title: 'Software para centros de rehabilitación',
     copy: 'Una herramienta digital para apoyar la gestión de personas, atenciones, planes de trabajo e información del centro.',
     variant: 'rehabilitacion',
-    image: 'images/software-rehabilitacion.webp',
-    alt: 'Captura del software para centros de rehabilitación',
+    gallery: [
+      { image: 'images/software-rehabilitacion.webp', alt: 'Captura del software para centros de rehabilitación' },
+      { image: 'images/software-rehabilitacion-2.webp', alt: 'Captura adicional del software para centros de rehabilitación' },
+      { image: 'images/software-rehabilitacion-3.webp', alt: 'Otra vista del software para centros de rehabilitación' },
+      { image: 'images/software-rehabilitacion-4.webp', alt: 'Vista ampliada del software para centros de rehabilitación' },
+    ],
   },
   {
     label: '02 · Salud',
     title: 'Software para centros médicos',
     copy: 'Una solución para apoyar procesos cotidianos del centro, como la agenda, la información de atención y las tareas administrativas.',
     variant: 'medico',
-    image: 'images/software-centro-medico.webp',
-    alt: 'Captura del software para centros médicos',
+    gallery: [
+      { image: 'images/software-centro-medico.webp', alt: 'Captura del software para centros médicos' },
+    ],
   },
 ] as const;
 
@@ -312,12 +317,37 @@ const faqs = [
               {experience.map((item, index) => (
                 <li class:list={['portfolio-item', index === 1 && 'portfolio-item--reverse']}>
                   <div class="portfolio-visual">
-                    <ProjectVisual
-                      variant={item.variant}
-                      image={item.image}
-                      alt={item.alt}
-                      caption="Captura del proyecto próximamente · Vista ilustrativa"
-                    />
+                    <div class="carousel" data-carousel>
+                      <div class="carousel-viewport">
+                        <div class="carousel-track" data-track>
+                          {item.gallery.map((shot) => (
+                            <div class="carousel-slide">
+                              <ProjectVisual
+                                variant={item.variant}
+                                image={shot.image}
+                                alt={shot.alt}
+                                caption="Captura del proyecto próximamente · Vista ilustrativa"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div class="carousel-bar">
+                        <p class="carousel-counter" data-counter aria-live="polite"></p>
+                        <div class="carousel-controls">
+                          <button class="carousel-arrow" type="button" data-prev aria-label="Captura anterior">
+                            <span aria-hidden="true">←</span>
+                          </button>
+                          <button class="carousel-arrow" type="button" data-next aria-label="Captura siguiente">
+                            <span aria-hidden="true">→</span>
+                          </button>
+                          <button class="carousel-expand" type="button" data-expand aria-label="Ampliar captura">
+                            Expandir <span aria-hidden="true">⤢</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="carousel-dots" data-dots aria-label="Elegir captura"></div>
+                    </div>
                   </div>
                   <div class="portfolio-copy">
                     <p class="portfolio-meta">{item.label}</p>
@@ -624,6 +654,32 @@ const faqs = [
       </div>
     </footer>
 
+    <div class="lightbox" data-lightbox hidden>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox-head">
+          <p class="lightbox-title" id="lightbox-title">Captura ampliada</p>
+          <button
+            class="lightbox-close"
+            type="button"
+            data-lightbox-close
+            aria-label="Cerrar captura ampliada"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="lightbox-stage" data-lightbox-frame></div>
+        <div class="lightbox-foot">
+          <button class="carousel-arrow" type="button" data-lightbox-prev aria-label="Captura anterior">
+            <span aria-hidden="true">←</span>
+          </button>
+          <p class="carousel-counter" data-lightbox-counter aria-live="polite"></p>
+          <button class="carousel-arrow" type="button" data-lightbox-next aria-label="Captura siguiente">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script is:inline>
       (() => {
         const wordmark = document.querySelector('[data-wordmark]');
@@ -703,6 +759,154 @@ const faqs = [
         else reduce.addListener(start);
 
         start();
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        const lightbox = document.querySelector('[data-lightbox]');
+        if (!lightbox) return;
+
+        const lbFrame = lightbox.querySelector('[data-lightbox-frame]');
+        const lbCounter = lightbox.querySelector('[data-lightbox-counter]');
+        const lbClose = lightbox.querySelector('[data-lightbox-close]');
+        const lbPrev = lightbox.querySelector('[data-lightbox-prev]');
+        const lbNext = lightbox.querySelector('[data-lightbox-next]');
+        let active = null;
+        let lastFocused = null;
+
+        const fillLightbox = () => {
+          if (!active) return;
+          const slide = active.slides[active.index];
+          const frame = slide.querySelector('.project-frame');
+          if (!frame) return;
+          lbFrame.replaceChildren(frame.cloneNode(true));
+          lbCounter.textContent = active.counter();
+          lbPrev.hidden = active.slides.length < 2;
+          lbNext.hidden = active.slides.length < 2;
+        };
+
+        const closeLightbox = () => {
+          lightbox.hidden = true;
+          document.body.classList.remove('has-lightbox');
+          active = null;
+          if (lastFocused) lastFocused.focus();
+        };
+
+        const moveLightbox = (delta) => {
+          if (!active) return;
+          active.go(active.index + delta);
+          fillLightbox();
+        };
+
+        const openLightbox = (carousel, index) => {
+          active = carousel;
+          active.go(index);
+          lastFocused = document.activeElement;
+          lightbox.hidden = false;
+          document.body.classList.add('has-lightbox');
+          fillLightbox();
+          lbClose.focus();
+        };
+
+        document.querySelectorAll('[data-carousel]').forEach((root) => {
+          const track = root.querySelector('[data-track]');
+          const slides = Array.from(track.children);
+          const counter = root.querySelector('[data-counter]');
+          const dotsWrap = root.querySelector('[data-dots]');
+          const prev = root.querySelector('[data-prev]');
+          const next = root.querySelector('[data-next]');
+          const expand = root.querySelector('[data-expand]');
+          let index = 0;
+
+          const pad = (n) => String(n).padStart(2, '0');
+          const counterText = () => `${pad(index + 1)} / ${pad(slides.length)}`;
+
+          const render = () => {
+            track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+            slides.forEach((slide, i) => {
+              slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+            });
+            Array.from(dotsWrap.children).forEach((dot, i) => {
+              dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+            });
+            counter.textContent = counterText();
+          };
+
+          const go = (nextIndex) => {
+            if (!slides.length) return;
+            index = ((nextIndex % slides.length) + slides.length) % slides.length;
+            render();
+          };
+
+          slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'carousel-dot';
+            dot.setAttribute('aria-label', `Ir a la captura ${i + 1}`);
+            dot.addEventListener('click', () => go(i));
+            dotsWrap.appendChild(dot);
+          });
+
+          if (slides.length < 2) {
+            prev.hidden = true;
+            next.hidden = true;
+            dotsWrap.hidden = true;
+          }
+
+          prev.addEventListener('click', () => go(index - 1));
+          next.addEventListener('click', () => go(index + 1));
+
+          const api = {
+            slides,
+            go,
+            get index() {
+              return index;
+            },
+            counter: counterText,
+          };
+
+          expand.addEventListener('click', () => openLightbox(api, index));
+          render();
+        });
+
+        lbClose.addEventListener('click', closeLightbox);
+        lbPrev.addEventListener('click', () => moveLightbox(-1));
+        lbNext.addEventListener('click', () => moveLightbox(1));
+        lightbox.addEventListener('click', (event) => {
+          if (event.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (lightbox.hidden) return;
+
+          if (event.key === 'Escape') {
+            closeLightbox();
+            return;
+          }
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            moveLightbox(1);
+            return;
+          }
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            moveLightbox(-1);
+            return;
+          }
+          if (event.key === 'Tab') {
+            const focusables = [lbClose, lbPrev, lbNext].filter((el) => !el.hidden);
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
       })();
     </script>
   </body>
