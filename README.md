@@ -39,10 +39,10 @@ El correo y los enlaces de navegación se centralizan en `src/data/site.js`.
 
 ## Reemplazar las capturas ilustrativas
 
-La sección «Soluciones en contexto» usa espacios ilustrativos hechos con CSS mientras no existan
-capturas reales. `src/components/ProjectVisual.astro` detecta automáticamente si el archivo está
-presente en `public/images/`: si existe, muestra la imagen; si no, mantiene el placeholder sin
-enlaces rotos. No hay que editar el componente.
+El portafolio «Experiencia en proyectos» y la sección «Soluciones en contexto» usan espacios
+ilustrativos hechos con CSS mientras no existan capturas reales. `src/components/ProjectVisual.astro`
+detecta automáticamente si el archivo está presente en `public/images/`: si existe, muestra la
+imagen; si no, mantiene el placeholder sin enlaces rotos. No hay que editar el componente.
 
 Nombres de archivo esperados:
 
@@ -55,8 +55,10 @@ Nombres de archivo esperados:
 | `infraestructura.webp` | Infraestructura y arquitectura cloud |
 
 Las imágenes se renderizan con `object-fit: cover` y texto alternativo descriptivo definido en
-`src/pages/index.astro`. Las leyendas actuales dicen «Espacio reservado para captura del proyecto ·
-Vista ilustrativa» y se reemplazan solas al agregar el archivo.
+`src/pages/index.astro`. Las leyendas dicen «Captura del proyecto próximamente · Vista ilustrativa»
+mientras no existe el archivo; al agregarlo, se muestra el texto alternativo como leyenda. La captura
+de rehabilitación ya está incluida como `public/images/software-rehabilitacion.webp`; la de centro
+médico sigue en espera. La carpeta original de capturas se ignora en Git y no se publica.
 
 ## Publicación en GitHub Pages
 

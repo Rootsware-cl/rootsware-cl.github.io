@@ -40,15 +40,21 @@ const services = [
 const experience = [
   {
     label: '01 · Rehabilitación',
-    title: 'Centros de rehabilitación',
-    copy: 'Software pensado para apoyar la gestión de personas, atenciones, planes de trabajo e información del centro.',
+    title: 'Software para centros de rehabilitación',
+    copy: 'Una herramienta digital para apoyar la gestión de personas, atenciones, planes de trabajo e información del centro.',
+    variant: 'rehabilitacion',
+    image: 'images/software-rehabilitacion.webp',
+    alt: 'Captura del software para centros de rehabilitación',
   },
   {
     label: '02 · Salud',
-    title: 'Centros médicos',
-    copy: 'Herramientas para apoyar procesos cotidianos como agenda, información de atención y tareas administrativas.',
+    title: 'Software para centros médicos',
+    copy: 'Una solución para apoyar procesos cotidianos del centro, como la agenda, la información de atención y las tareas administrativas.',
+    variant: 'medico',
+    image: 'images/software-centro-medico.webp',
+    alt: 'Captura del software para centros médicos',
   },
-];
+] as const;
 
 const infrastructure = [
   {
@@ -291,44 +297,48 @@ const faqs = [
             </div>
           </div>
 
-          <aside class="experience" aria-labelledby="experience-title">
-            <div class="experience-head">
+          <section class="portfolio" aria-labelledby="experience-title">
+            <div class="portfolio-head">
               <p class="eyebrow">Experiencia en proyectos</p>
-              <h3 id="experience-title">
-                También hemos desarrollado soluciones para salud y rehabilitación
-              </h3>
+              <h3 id="experience-title">Algunas soluciones que hemos desarrollado</h3>
               <p>
-                Hemos trabajado en software para centros de rehabilitación y centros médicos,
-                abordando necesidades propias de su operación y sus procesos. Esa experiencia forma
-                parte de lo que sabemos hacer; cada nuevo proyecto se define a partir de su contexto
-                y sus requerimientos.
+                Cada proyecto parte de una necesidad distinta. Estos ejemplos muestran parte del
+                trabajo que hemos realizado en salud y rehabilitación. También desarrollamos software
+                a medida para otras ideas, procesos y organizaciones.
               </p>
             </div>
-            <div class="experience-grid">
-              {experience.map((item) => (
-                <article class="experience-item">
-                  <p class="experience-label">{item.label}</p>
-                  <h4>{item.title}</h4>
-                  <p>{item.copy}</p>
-                </article>
-              ))}
-            </div>
-          </aside>
 
-          <div class="build-close">
-            <div>
-              <h3>¿Tienes una idea o un proceso que podría funcionar mejor?</h3>
+            <ol class="portfolio-list">
+              {experience.map((item, index) => (
+                <li class:list={['portfolio-item', index === 1 && 'portfolio-item--reverse']}>
+                  <div class="portfolio-visual">
+                    <ProjectVisual
+                      variant={item.variant}
+                      image={item.image}
+                      alt={item.alt}
+                      caption="Captura del proyecto próximamente · Vista ilustrativa"
+                    />
+                  </div>
+                  <div class="portfolio-copy">
+                    <p class="portfolio-meta">{item.label}</p>
+                    <h4>{item.title}</h4>
+                    <p>{item.copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div class="portfolio-close">
               <p>
-                Cuéntanos qué necesitas, aunque todavía no tengas todos los detalles definidos. Podemos
-                conversar sobre el problema, explorar alternativas y evaluar un alcance adecuado para
-                empezar.
+                Estos son algunos ejemplos. Si tienes otra necesidad o una idea distinta, conversemos
+                sobre cómo abordarla.
               </p>
+              <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
+                Cuéntanos tu idea
+                <span class="arrow" aria-hidden="true"></span>
+              </a>
             </div>
-            <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
-              Conversemos sobre tu proyecto
-              <span class="arrow" aria-hidden="true"></span>
-            </a>
-          </div>
+          </section>
         </div>
       </section>
 
