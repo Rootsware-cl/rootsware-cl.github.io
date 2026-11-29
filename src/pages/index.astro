@@ -5,58 +5,49 @@ import BrandMark from '../components/BrandMark.astro';
 import SystemMap from '../components/SystemMap.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
 
-const areas = [
-  'Rehabilitación',
-  'Centro médico',
-  'Aplicaciones móviles',
+const focusAreas = [
+  'Software a medida',
+  'Aplicaciones y plataformas',
   'Moodle',
   'WooCommerce',
+  'Arquitectura cloud',
   'Infraestructura',
 ];
 
-const solutions = [
+const services = [
   {
-    tag: 'Software',
-    title: 'Software para centros de rehabilitación',
-    copy: 'Sistemas para apoyar la gestión de personas, atenciones, planes de trabajo y la información del centro. Las funciones se definen según el contexto y el alcance de cada organización.',
-    cta: 'Conversemos sobre rehabilitación',
-    subject: 'Consulta: software para rehabilitación',
+    title: 'Software a medida',
+    copy: 'Diseñamos y desarrollamos sistemas digitales según los procesos y objetivos de cada organización. Desde herramientas internas hasta plataformas que apoyan la prestación de un servicio, las funciones se definen junto con quienes las necesitan.',
   },
   {
-    tag: 'Software',
-    title: 'Software para centros médicos',
-    copy: 'Herramientas para apoyar la operación cotidiana: agenda, información de atención y tareas administrativas. El alcance se acuerda con el centro y no reemplaza el criterio de su equipo profesional.',
-    cta: 'Consultar por software médico',
-    subject: 'Consulta: software para centro médico',
+    title: 'Aplicaciones móviles y web',
+    copy: 'Creamos aplicaciones y plataformas para facilitar gestiones, ofrecer servicios digitales o conectar a una organización con las personas que la utilizan. El alcance y la tecnología se eligen según el proyecto.',
   },
   {
-    tag: 'Producto digital',
-    title: 'Aplicaciones móviles',
-    copy: 'Aplicaciones para entregar servicios digitales, facilitar gestiones o conectar a una organización con las personas que la usan. La tecnología y el alcance se definen según cada proyecto.',
-    cta: 'Hablemos de la aplicación',
-    subject: 'Consulta: aplicación móvil',
+    title: 'Aulas virtuales con Moodle',
+    copy: 'Implementamos, configuramos y personalizamos Moodle para cursos, capacitación y aprendizaje en línea. Adaptamos la estructura de cursos, usuarios y recursos a las necesidades de cada organización.',
   },
   {
-    tag: 'Aprendizaje',
-    title: 'Aulas virtuales y Moodle',
-    copy: 'Implementamos, configuramos y personalizamos Moodle para cursos y capacitación: organización de cursos, perfiles de usuarios y recursos de aprendizaje según lo que necesite cada proyecto.',
-    cta: 'Consultar por Moodle',
-    subject: 'Consulta: aula virtual con Moodle',
+    title: 'Tiendas en línea con WooCommerce',
+    copy: 'Implementamos y adaptamos tiendas en línea para presentar productos y gestionar ventas por internet. La solución se define según el catálogo, los procesos y las necesidades del negocio.',
   },
   {
-    tag: 'Comercio electrónico',
-    title: 'Tiendas en línea y WooCommerce',
-    copy: 'Implementación y personalización de tiendas con WooCommerce: catálogo, páginas de producto y flujos de compra configurados según el alcance acordado.',
-    cta: 'Consultar por la tienda',
-    subject: 'Consulta: tienda en línea con WooCommerce',
+    title: 'Arquitectura e infraestructura tecnológica',
+    copy: 'Diseñamos y configuramos la base técnica que permite operar sitios, aplicaciones y servicios digitales. Podemos trabajar con arquitectura cloud, servidores VPS, dominios, DNS y correo electrónico, además de apoyar su mantenimiento según el alcance acordado.',
   },
 ];
 
-const capabilities = [
-  'Análisis de requerimientos',
-  'Arquitectura',
-  'Desarrollo e integración',
-  'Evolución del sistema',
+const experience = [
+  {
+    label: '01 · Rehabilitación',
+    title: 'Centros de rehabilitación',
+    copy: 'Software pensado para apoyar la gestión de personas, atenciones, planes de trabajo e información del centro.',
+  },
+  {
+    label: '02 · Salud',
+    title: 'Centros médicos',
+    copy: 'Herramientas para apoyar procesos cotidianos como agenda, información de atención y tareas administrativas.',
+  },
 ];
 
 const infrastructure = [
@@ -116,7 +107,7 @@ const steps = [
 const faqs = [
   {
     q: '¿Qué tipo de proyectos puede desarrollar Rootsware?',
-    a: 'Trabajamos en software para centros de rehabilitación y centros médicos, aplicaciones móviles, aulas virtuales con Moodle, tiendas con WooCommerce y plataformas web. También realizamos trabajo de infraestructura y arquitectura cloud.',
+    a: 'Trabajamos en software a medida para distintas organizaciones: sistemas internos, aplicaciones móviles y web, aulas virtuales con Moodle, tiendas con WooCommerce y plataformas web. También realizamos trabajo de infraestructura y arquitectura cloud. Los proyectos de salud y rehabilitación son ejemplos de esa experiencia.',
   },
   {
     q: '¿Puedo consultar si tengo un sistema que ya está en marcha?',
@@ -208,9 +199,9 @@ const faqs = [
               <span class="hero-accent">Infraestructura que la sostiene.</span>
             </h1>
             <p class="hero-lede">
-              Rootsware desarrolla software para centros de salud y rehabilitación, aplicaciones móviles,
-              aulas virtuales y plataformas web. También configura y mantiene la infraestructura que las
-              hace funcionar.
+              Rootsware diseña y desarrolla software a medida para organizaciones con necesidades
+              distintas: sistemas para ordenar procesos, aplicaciones, plataformas de aprendizaje y
+              tiendas en línea. También configura y mantiene la infraestructura que las hace funcionar.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href={mailto('Consulta de proyecto')}>
@@ -250,8 +241,8 @@ const faqs = [
           </div>
         </div>
         <div class="wrap">
-          <ol class="area-strip" aria-label="Áreas de trabajo">
-            {areas.map((area, index) => (
+          <ol class="area-strip" aria-label="Tipos de trabajo">
+            {focusAreas.map((area, index) => (
               <li><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{area}</li>
             ))}
           </ol>
@@ -260,50 +251,84 @@ const faqs = [
 
       <section class="section solutions" id="soluciones" aria-labelledby="solutions-title">
         <div class="wrap">
-          <div class="section-head split-head">
-            <div>
-              <p class="eyebrow">Soluciones</p>
-              <h2 id="solutions-title">Áreas en las que trabajamos</h2>
+          <div class="build-intro">
+            <p class="eyebrow">Lo que podemos construir</p>
+            <div class="build-intro-grid">
+              <h2 id="solutions-title">¿Qué necesitas resolver?</h2>
+              <div class="build-intro-copy">
+                <p>
+                  Cada organización y cada idea tienen sus propios desafíos. En Rootsware diseñamos y
+                  desarrollamos software a medida para convertir necesidades concretas en herramientas
+                  digitales. Puede ser un sistema para ordenar un proceso, una aplicación para ofrecer
+                  un servicio, una plataforma de aprendizaje o una solución distinta que todavía está
+                  tomando forma.
+                </p>
+                <p>
+                  Primero entendemos qué necesitas y quiénes usarán la solución. Luego definimos contigo
+                  un alcance y un camino técnico que tenga sentido para el proyecto.
+                </p>
+                <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
+                  Cuéntanos tu idea
+                  <span class="arrow" aria-hidden="true"></span>
+                </a>
+              </div>
             </div>
-            <p class="section-intro">
-              Cada solución se define según las necesidades del proyecto. Estas son las áreas que
-              Rootsware puede abordar.
-            </p>
           </div>
 
-          <div class="solution-grid">
-            {
-              solutions.map((solution, index) => (
-                <article class="solution-item">
-                  <span class="solution-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <div class="solution-content">
-                    <p class="solution-tag">{solution.tag}</p>
-                    <h3>{solution.title}</h3>
-                    <p>{solution.copy}</p>
-                    <a class="text-link" href={mailto(solution.subject)}>
-                      {solution.cta}<span aria-hidden="true">→</span>
-                    </a>
-                  </div>
+          <div class="build-work" aria-labelledby="build-work-title">
+            <div class="build-work-head">
+              <p class="eyebrow">Formas de trabajo</p>
+              <h3 id="build-work-title">Capacidades que podemos combinar</h3>
+            </div>
+            <div class="build-grid">
+              {services.map((service, index) => (
+                <article class:list={['build-card', index === 0 && 'build-card--lead']}>
+                  <p class="build-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+                  <h4>{service.title}</h4>
+                  <p>{service.copy}</p>
                 </article>
-              ))
-            }
+              ))}
+            </div>
           </div>
 
-          <aside class="capability" aria-labelledby="capability-title">
-            <div class="capability-copy">
-              <p class="eyebrow">Base transversal</p>
-              <h3 id="capability-title">Arquitectura y desarrollo a medida</h3>
+          <aside class="experience" aria-labelledby="experience-title">
+            <div class="experience-head">
+              <p class="eyebrow">Experiencia en proyectos</p>
+              <h3 id="experience-title">
+                También hemos desarrollado soluciones para salud y rehabilitación
+              </h3>
               <p>
-                La forma técnica de resolver un problema depende del contexto. Este trabajo atraviesa
-                todas las áreas anteriores y también los proyectos de infraestructura.
+                Hemos trabajado en software para centros de rehabilitación y centros médicos,
+                abordando necesidades propias de su operación y sus procesos. Esa experiencia forma
+                parte de lo que sabemos hacer; cada nuevo proyecto se define a partir de su contexto
+                y sus requerimientos.
               </p>
             </div>
-            <ul class="capability-list">
-              {capabilities.map((item, index) => (
-                <li><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{item}</li>
+            <div class="experience-grid">
+              {experience.map((item) => (
+                <article class="experience-item">
+                  <p class="experience-label">{item.label}</p>
+                  <h4>{item.title}</h4>
+                  <p>{item.copy}</p>
+                </article>
               ))}
-            </ul>
+            </div>
           </aside>
+
+          <div class="build-close">
+            <div>
+              <h3>¿Tienes una idea o un proceso que podría funcionar mejor?</h3>
+              <p>
+                Cuéntanos qué necesitas, aunque todavía no tengas todos los detalles definidos. Podemos
+                conversar sobre el problema, explorar alternativas y evaluar un alcance adecuado para
+                empezar.
+              </p>
+            </div>
+            <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
+              Conversemos sobre tu proyecto
+              <span class="arrow" aria-hidden="true"></span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -486,9 +511,10 @@ const faqs = [
           <div class="about-body">
             <p class="about-quote">Primero entender el problema. Después elegir la forma de resolverlo.</p>
             <p>
-              Rootsware diseña, desarrolla y mantiene soluciones digitales para organizaciones, centros
-              de salud y rehabilitación, equipos de trabajo y personas que necesitan llevar sus servicios
-              o procesos al entorno digital.
+              Rootsware diseña, desarrolla y mantiene soluciones digitales para organizaciones con
+              necesidades distintas: equipos de trabajo, procesos internos y servicios que se llevan al
+              entorno digital. También hemos desarrollado software para centros de salud y
+              rehabilitación.
             </p>
             <p>
               Puede participar en etapas distintas según el proyecto: análisis, diseño, desarrollo,

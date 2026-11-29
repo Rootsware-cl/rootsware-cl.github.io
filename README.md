@@ -2,11 +2,13 @@
 
 **Software e infraestructura para necesidades reales.**
 
-Rootsware desarrolla software para centros de salud y rehabilitación, aplicaciones móviles, aulas
-virtuales, tiendas en línea y plataformas web. También configura y mantiene la infraestructura que
-hace funcionar esos servicios: dominios, DNS, correo, servidores, despliegues y entornos.
+Rootsware diseña y desarrolla software a medida para organizaciones con necesidades distintas:
+sistemas internos, aplicaciones móviles y web, aulas virtuales con Moodle, tiendas en línea y
+plataformas web. También configura y mantiene la infraestructura que hace funcionar esos servicios:
+dominios, DNS, correo, servidores, despliegues y entornos. Los proyectos de salud y rehabilitación
+son ejemplos de experiencia previa, no un listado cerrado de rubros.
 
-El sitio explica qué problemas puede resolver Rootsware, en qué áreas trabaja y cómo iniciar una
+El sitio explica qué puede construir Rootsware, cómo define cada solución y cómo iniciar una
 conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
 
 ## Identidad visual
@@ -17,7 +19,7 @@ conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
 - Tipografía del sistema: sans para interfaz y serif local para el acento editorial.
 - Marca propia en SVG: una estructura que se ramifica y termina en módulos.
 - El wordmark del navbar alterna variantes tipográficas con un scramble rápido tipo matrix solo en las letras que cambian: las variantes permanecen cerca de 3 s y `Rootsware` 5 s. `aria-label="Rootsware"` queda fijo y no hay animación si el sistema pide movimiento reducido.
-- Sin fuentes externas, sin APIs externas y sin JavaScript del lado del cliente.
+- Sin fuentes externas ni APIs externas; el único JavaScript es el del wordmark del navbar.
 
 Todos los valores están definidos como variables CSS en `src/styles/global.css`.
 
