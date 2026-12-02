@@ -1,76 +1,453 @@
 ---
 import '../styles/global.css';
-import { site, mailto } from '../data/site.js';
+import '../styles/landing.css';
+import { site, mailto, asset } from '../data/site.js';
 import BrandMark from '../components/BrandMark.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import CaseVisual from '../components/CaseVisual.astro';
 
 const services = [
-  { number: '01', title: 'Software a medida', copy: 'Sistemas que se adaptan a los procesos de tu organización y a la forma en que las personas realmente trabajan.', tags: ['Análisis', 'Desarrollo', 'Integraciones'] },
-  { number: '02', title: 'Aplicaciones web y móviles', copy: 'Herramientas digitales para simplificar tareas, conectar equipos y ofrecer mejores servicios.', tags: ['Web', 'Móvil', 'Productos digitales'] },
-  { number: '03', title: 'Moodle y aprendizaje', copy: 'Aulas virtuales para cursos y capacitación, configuradas según tus contenidos, usuarios y objetivos.', tags: ['Implementación', 'Personalización', 'Soporte'] },
-  { number: '04', title: 'WooCommerce y ventas', copy: 'Tiendas en línea pensadas para tu catálogo, tus procesos de venta y la experiencia de tus clientes.', tags: ['E-commerce', 'Catálogo', 'Operación'] },
-  { number: '05', title: 'Infraestructura tecnológica', copy: 'La base confiable para que tus sitios, aplicaciones y servicios estén disponibles y funcionen bien.', tags: ['Cloud y VPS', 'Dominios y DNS', 'Despliegues'] },
-];
+  {
+    number: '01',
+    title: 'Software a medida',
+    copy: 'Reemplazamos planillas, correos y tareas repetitivas por un sistema que ordena la información y acompaña el trabajo diario.',
+    tags: ['Procesos', 'Paneles', 'Integraciones'],
+    icon: 'software',
+    featured: true,
+  },
+  {
+    number: '02',
+    title: 'Aplicaciones web y móviles',
+    copy: 'Plataformas claras y rápidas para operar, coordinar equipos y entregar servicios desde cualquier lugar.',
+    tags: ['Web apps', 'Portales', 'Móvil'],
+    icon: 'web',
+  },
+  {
+    number: '03',
+    title: 'Moodle y capacitación',
+    copy: 'Aulas virtuales listas para enseñar: contenidos, evaluaciones y seguimiento, con una experiencia simple para estudiantes y docentes.',
+    tags: ['LMS', 'Cursos', 'Acompañamiento'],
+    icon: 'moodle',
+  },
+  {
+    number: '04',
+    title: 'WooCommerce y ventas',
+    copy: 'Tiendas en línea alineadas con tu catálogo y tu operación, para vender sin sumar complejidad.',
+    tags: ['E-commerce', 'Pagos', 'Operación'],
+    icon: 'commerce',
+  },
+  {
+    number: '05',
+    title: 'Infraestructura tecnológica',
+    copy: 'Dominios, correo, servidores y despliegues bien configurados. La base silenciosa que mantiene todo funcionando.',
+    tags: ['Cloud y VPS', 'DNS', 'Respaldos'],
+    icon: 'infra',
+  },
+] as const;
+
 const projects = [
-  { id: 'A', sector: 'Salud · Rehabilitación', title: 'Una operación más conectada', copy: 'Sistema de gestión para acompañar los procesos y el trabajo diario de un centro de rehabilitación.', theme: 'mint', modules: ['Pacientes', 'Agenda', 'Tratamientos'] },
-  { id: 'B', sector: 'Salud · Atención médica', title: 'Herramientas para el día a día', copy: 'Plataforma para apoyar la coordinación y la gestión de un centro médico.', theme: 'sand', modules: ['Atenciones', 'Equipo', 'Gestión'] },
+  {
+    id: 'A',
+    label: 'Panel clínico',
+    sector: 'Salud · Rehabilitación',
+    title: 'Gestión clínica sin fricción',
+    copy: 'Un sistema para ordenar pacientes, agenda y tratamientos en un solo lugar, con la información disponible para quienes atienden.',
+    modules: ['Pacientes', 'Agenda', 'Tratamientos'],
+    variant: 'mint',
+    image: 'images/proyecto-centro-rehabilitacion.webp',
+    alt: 'Vista del sistema de gestión para un centro de rehabilitación',
+  },
+  {
+    id: 'B',
+    label: 'Panel médico',
+    sector: 'Salud · Atención ambulatoria',
+    title: 'Coordinación en tiempo real',
+    copy: 'Una plataforma para organizar atenciones, coordinar al equipo y tener una visión clara de la operación diaria.',
+    modules: ['Atenciones', 'Equipo', 'Gestión'],
+    variant: 'sand',
+    image: 'images/proyecto-centro-medico.webp',
+    alt: 'Vista de la plataforma de coordinación para un centro médico',
+  },
 ];
+
 const steps = [
-  ['Escuchamos', 'Entendemos el desafío, a quién afecta y qué necesitas resolver.'],
-  ['Acordamos', 'Definimos prioridades, alcance y una ruta de trabajo clara.'],
-  ['Construimos', 'Desarrollamos y compartimos avances para recibir tu feedback.'],
-  ['Acompañamos', 'Publicamos la solución y apoyamos su evolución.'],
+  ['Escuchamos', 'Nos sentamos con quienes viven el proceso. Entendemos el problema, sus tiempos y sus restricciones antes de proponer una solución.'],
+  ['Definimos', 'Acordamos alcance, prioridades y una ruta de trabajo clara. Sin letra chica ni sorpresas a mitad de camino.'],
+  ['Construimos', 'Avanzamos en ciclos cortos y mostramos resultados reales. Tu feedback se incorpora mientras el producto toma forma.'],
+  ['Acompañamos', 'Ponemos la solución en marcha, documentamos y capacitamos. Seguimos cerca para lo que venga después.'],
+];
+
+const principles = [
+  ['01', 'Conversación directa', 'Hablas con las personas que diseñan y programan. Sin intermediarios ni capas que entorpezcan las decisiones.'],
+  ['02', 'Decisiones explicadas', 'Cada elección técnica tiene un porqué. Documentamos el código y el sistema para que no dependas de una caja negra.'],
+  ['03', 'Pensado para durar', 'Construimos con mantención, seguridad y crecimiento en mente, no solo para el día de la entrega.'],
+];
+
+const faqs = [
+  {
+    question: '¿Cuánto tarda un proyecto?',
+    answer: 'Depende del alcance y de las definiciones que tomemos juntos. Un sitio o una tienda pueden tomar semanas; un sistema a medida requiere más trabajo. Antes de empezar acordamos una ruta con hitos y entregas visibles, para que sepas siempre en qué etapa estamos.',
+  },
+  {
+    question: '¿Cómo se define el precio?',
+    answer: 'Partimos con una conversación y un levantamiento del desafío. Con eso preparamos una propuesta por alcance, con entregables y etapas claras. Si el proyecto cambia, lo conversamos antes de ajustar el presupuesto.',
+  },
+  {
+    question: '¿Pueden integrarse con lo que ya usamos?',
+    answer: 'Sí. Podemos conectar el nuevo sistema con herramientas existentes —correo, pagos, Moodle, plataformas internas o APIs— para evitar dobles registros y mantener tu operación conectada.',
+  },
+  {
+    question: '¿Qué pasa después de la entrega?',
+    answer: 'Entregamos documentación y acompañamos la puesta en marcha. Después podemos hacernos cargo del soporte y la mantención, o dejar todo preparado para que tu equipo continúe.',
+  },
+  {
+    question: '¿Cómo cuidan la confidencialidad?',
+    answer: 'Trabajamos con acceso acotado a la información necesaria y acordamos condiciones de confidencialidad desde el inicio. Las capturas que publicamos son ilustrativas y no exponen datos de personas ni organizaciones.',
+  },
 ];
 ---
+
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#143b2e" />
-    <meta name="description" content="En Rootsware convertimos necesidades reales en software, plataformas digitales e infraestructura tecnológica." />
+    <meta name="theme-color" content="#0a231b" />
+    <meta
+      name="description"
+      content="Diseñamos software a medida, aplicaciones web, aulas Moodle, tiendas WooCommerce e infraestructura para organizaciones que necesitan procesos más simples."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rootsware — Tecnología que hace avanzar" />
-    <meta property="og:description" content="Software a medida, plataformas digitales e infraestructura para organizaciones." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Rootsware — Tecnología que hace avanzar</title>
+    <meta property="og:title" content="Rootsware — Sistemas que se adaptan a cómo trabajas" />
+    <meta
+      property="og:description"
+      content="Software a medida, plataformas digitales e infraestructura para organizaciones que quieren trabajar mejor."
+    />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <title>Rootsware — Sistemas que se adaptan a cómo trabajas</title>
   </head>
   <body class="landing">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="topbar">
-      <div class="shell topbar-inner">
-        <a class="brand" href="#inicio" aria-label="Rootsware, inicio"><span class="brand-symbol"><BrandMark /></span><span class="brand-name">Rootsware<span class="brand-dot">.</span></span></a>
-        <nav aria-label="Navegación principal"><a href="#servicios">Qué hacemos</a><a href="#proyectos">Proyectos</a><a href="#metodo">Cómo trabajamos</a></nav>
-        <a class="top-cta" href={mailto('Conversemos sobre tu proyecto')}>Hablemos <span aria-hidden="true">↗</span></a>
+
+    <header class="site-head">
+      <div class="shell head-inner">
+        <a class="brand" href="#inicio" aria-label="Rootsware, inicio">
+          <span class="brand-symbol"><BrandMark /></span>
+          <span class="brand-name">Rootsware<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#servicios">Qué hacemos</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#metodo">Cómo trabajamos</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+
+        <a class="head-cta" href={mailto('Conversemos sobre tu proyecto')}>Hablemos <span aria-hidden="true">↗</span></a>
+
+        <details class="mobile-nav">
+          <summary>Menú <span class="mobile-toggle" aria-hidden="true"></span></summary>
+          <nav class="mobile-panel" aria-label="Navegación móvil">
+            <a href="#servicios" onclick="this.closest('details').open = false">Qué hacemos</a>
+            <a href="#proyectos" onclick="this.closest('details').open = false">Proyectos</a>
+            <a href="#metodo" onclick="this.closest('details').open = false">Cómo trabajamos</a>
+            <a href="#preguntas" onclick="this.closest('details').open = false">Preguntas</a>
+            <a class="mobile-cta" href={mailto('Conversemos sobre tu proyecto')}>Hablemos ↗</a>
+          </nav>
+        </details>
       </div>
     </header>
+
     <main id="contenido">
       <section class="hero" id="inicio">
-        <div class="shell hero-layout">
-          <div class="hero-text">
-            <p class="eyebrow"><i></i> Tecnología con propósito</p>
-            <h1>Hacemos que las buenas ideas <em>echen raíces.</em></h1>
-            <p class="hero-lede">Diseñamos y desarrollamos software para resolver necesidades reales. Desde una herramienta a medida hasta la infraestructura que la mantiene en marcha.</p>
-            <div class="hero-buttons"><a class="pill-button dark" href={mailto('Conversemos sobre tu proyecto')}>Cuéntanos tu idea <span>↗</span></a><a class="under-link" href="#servicios">Explora lo que hacemos <span>↓</span></a></div>
-            <div class="hero-proof"><span class="proof-mark">✳</span><p>Un equipo cercano. <strong>Soluciones pensadas contigo.</strong></p></div>
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Software a medida · Hecho en Chile</p>
+            <h1>Sistemas que se adaptan a <em>cómo trabajas.</em></h1>
+            <p class="hero-lede">
+              Diseñamos y desarrollamos plataformas para organizaciones que necesitan procesos más simples,
+              información clara y herramientas que su equipo realmente use.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-lime" href={mailto('Cuéntanos tu desafío')}>Cuéntanos tu desafío <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="hero-tags" aria-label="Áreas de trabajo">
+              <li>Software a medida</li>
+              <li>Web y móvil</li>
+              <li>Moodle</li>
+              <li>WooCommerce</li>
+              <li>Infraestructura</li>
+            </ul>
           </div>
-          <div class="hero-art" aria-label="Ilustración abstracta de sistemas conectados" role="img">
-            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-            <div class="art-core"><BrandMark /><span>ROOTS<br />WARE</span></div>
-            <div class="art-node node-one"><b>01</b><span>IDEA</span></div><div class="art-node node-two"><b>02</b><span>DISEÑO</span></div><div class="art-node node-three"><b>03</b><span>TECNOLOGÍA</span></div><div class="art-node node-four"><b>04</b><span>IMPACTO</span></div>
-            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span><div class="art-caption">De la necesidad<br />a lo que sigue.</div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-frame">
+              <div class="frame-bar">
+                <span class="frame-traffic"><i></i><i></i><i></i></span>
+                <span>Mapa · Rootsware</span>
+                <span class="frame-live"><i></i> activo</span>
+              </div>
+              <div class="orbit-stage">
+                <span class="ring ring-1"></span>
+                <span class="ring ring-2"></span>
+                <span class="ring ring-3"></span>
+                <span class="axis"></span>
+                <span class="axis axis-y"></span>
+                <div class="core">
+                  <BrandMark />
+                  <span>ROOT<br />WARE</span>
+                </div>
+                <span class="chip chip-a">Web</span>
+                <span class="chip chip-b">Moodle</span>
+                <span class="chip chip-c">Datos</span>
+                <span class="chip chip-d">Ventas</span>
+                <span class="spark spark-a">✳</span>
+                <span class="spark spark-b">✳</span>
+              </div>
+              <div class="frame-foot">
+                <p>Una base. Muchas soluciones.</p>
+                <span>05 áreas conectadas</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="hero-bottom shell"><span>DESARROLLO</span><i></i><span>PLATAFORMAS</span><i></i><span>INFRAESTRUCTURA</span><span class="hero-location">Hecho en Chile <b>↗</b></span></div>
+
+        <div class="shell hero-foot">
+          <p class="hero-foot-label">Un solo equipo para todo el ciclo: pensar, construir y mantener.</p>
+          <ul class="hero-stats">
+            <li><strong>05</strong><span>áreas de trabajo</span></li>
+            <li><strong>01</strong><span>equipo directo</span></li>
+            <li><strong>00</strong><span>plantillas genéricas</span></li>
+          </ul>
+        </div>
       </section>
-      <section class="intro-section" aria-labelledby="intro-title"><div class="shell intro-layout"><p class="eyebrow"><i></i> Lo importante es lo que resuelve</p><div><h2 id="intro-title">La tecnología correcta <em>abre posibilidades.</em></h2><p class="intro-copy">Hay procesos que pueden ser más simples, servicios que pueden llegar más lejos y equipos que necesitan mejores herramientas. En Rootsware escuchamos primero y construimos la solución que hace sentido para cada contexto.</p><a class="under-link" href="#metodo">Así trabajamos <span>↗</span></a></div><div class="intro-aside"><span class="aside-number">R<span>.</span></span><p>Curiosidad para entender.<br />Criterio para construir.</p></div></div></section>
-      <section class="services-section" id="servicios"><div class="shell"><div class="section-heading"><div><p class="eyebrow"><i></i> Lo que hacemos</p><h2>Tecnología para <em>avanzar.</em></h2></div><p>Un socio técnico para transformar desafíos en herramientas útiles, desde la primera conversación hasta la puesta en marcha.</p></div><div class="service-grid">{services.map((service) => <article class="service-card"><div class="service-top"><span>{service.number}</span><span class="service-plus" aria-hidden="true">↗</span></div><h3>{service.title}</h3><p>{service.copy}</p><div class="tag-list">{service.tags.map((tag) => <span>{tag}</span>)}</div></article>)}</div></div></section>
-      <section class="projects-section" id="proyectos"><div class="shell"><div class="section-heading project-heading"><div><p class="eyebrow"><i></i> Hecho en conjunto</p><h2>Soluciones que <em>ya están en uso.</em></h2></div><p>Algunos desafíos que hemos convertido en herramientas para el trabajo cotidiano de organizaciones.</p></div><div class="project-grid">{projects.map((project) => <article class:list={['project-card', project.theme]}><div class="project-visual"><div class="window-bar"><span></span><span></span><span></span><small>PLATAFORMA · {project.id}</small></div><div class="mock-ui"><aside><BrandMark /><i></i><i></i><i></i><i></i></aside><div class="mock-main"><span class="mock-kicker">PANEL DE GESTIÓN</span><div class="mock-title"></div><div class="mock-stats"><i></i><i></i><i></i></div><div class="mock-chart"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="mock-rows"><i></i><i></i><i></i></div></div></div><span class="visual-note">INTERFAZ ILUSTRATIVA</span></div><div class="project-copy"><p class="project-sector">{project.sector}</p><h3>{project.title}</h3><p>{project.copy}</p><div class="project-modules">{project.modules.map((module) => <span>{module}</span>)}</div></div></article>)}</div><p class="privacy-note"><span>✳</span> Las vistas son ilustrativas. Protegemos la información de las personas y organizaciones con las que trabajamos.</p></div></section>
-      <section class="method-section" id="metodo"><div class="shell method-layout"><div class="method-intro"><p class="eyebrow"><i></i> Una forma de trabajar</p><h2>Claro desde el <em>primer paso.</em></h2><p>Sin recetas genéricas. Un proceso colaborativo, con decisiones compartidas y avances que puedes ver.</p><a class="pill-button light" href={mailto('Conversemos sobre tu proyecto')}>Conversemos <span>↗</span></a></div><ol class="steps-list">{steps.map(([title, copy], index) => <li><span class="step-index">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div><span class="step-arrow" aria-hidden="true">↗</span></li>)}</ol></div></section>
-      <section class="contact-section" id="contacto"><div class="shell contact-layout"><div><p class="eyebrow"><i></i> El siguiente paso</p><h2>¿Qué te gustaría <em>hacer posible?</em></h2><p>Cuéntanos en qué estás pensando. Nos encantará entender el desafío contigo.</p></div><a class="contact-card" href={`mailto:${site.email}?subject=${encodeURIComponent('Conversemos sobre una idea')}`}><span>CONVERSEMOS</span><strong>{site.email}</strong><i aria-hidden="true">↗</i></a></div></section>
+
+      <section class="statement section" aria-labelledby="statement-title">
+        <div class="shell statement-grid">
+          <div>
+            <p class="eyebrow">Lo que nos mueve</p>
+            <h2 id="statement-title">La mejor tecnología es la que <em>se siente simple.</em></h2>
+          </div>
+          <div class="statement-copy">
+            <p>
+              La tecnología correcta no se nota: se siente en un proceso que fluye, en una planilla que desaparece
+              y en un equipo que deja de hacer malabares.
+            </p>
+            <p>
+              Por eso empezamos por el problema, no por la herramienta. Entendemos cómo trabaja tu organización
+              y desde ahí diseñamos la solución que hace sentido.
+            </p>
+            <ul class="signal-list">
+              <li><span>01</span> Menos fricción para tu equipo.</li>
+              <li><span>02</span> Más claridad para decidir.</li>
+              <li><span>03</span> Una base que puede crecer.</li>
+            </ul>
+            <div class="statement-link">
+              <a class="text-link" href="#metodo">Así trabajamos <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services section" id="servicios" aria-labelledby="services-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Qué hacemos</p>
+              <h2 id="services-title">Capacidades para <em>resolver de verdad.</em></h2>
+            </div>
+            <p>
+              Un mismo equipo para diseñar, construir y mantener cada pieza de tu operación.
+              Sin intermediarios ni soluciones a medio camino.
+            </p>
+          </div>
+
+          <div class="service-grid">
+            {services.map((service) => (
+              <article class:list={['service', service.featured && 'service-featured']}>
+                <div class="service-top">
+                  <span class="service-num">{service.number}</span>
+                  <span class="service-icon"><ServiceIcon name={service.icon} /></span>
+                </div>
+                <h3>{service.title}</h3>
+                <p>{service.copy}</p>
+                <div class="service-tags">
+                  {service.tags.map((tag) => <span>{tag}</span>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="work section" id="proyectos" aria-labelledby="work-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Trabajo real</p>
+              <h2 id="work-title">Soluciones que <em>ya están en uso.</em></h2>
+            </div>
+            <p>
+              Proyectos donde el software dejó de ser una idea y se convirtió en parte de la operación diaria.
+            </p>
+          </div>
+
+          <div class="work-grid">
+            {projects.map((project) => (
+              <article class:list={['case', project.variant === 'sand' && 'case-sand']}>
+                <div class="case-visual">
+                  <CaseVisual
+                    id={project.id}
+                    label={project.label}
+                    image={project.image}
+                    alt={project.alt}
+                  />
+                </div>
+                <div class="case-copy">
+                  <p class="case-sector">{project.sector}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.copy}</p>
+                  <div class="case-tags">
+                    {project.modules.map((module) => <span>{module}</span>)}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p class="work-note">
+            <span aria-hidden="true">✳</span>
+            Protegemos la información de las personas y organizaciones con las que trabajamos.
+            Las vistas publicadas están preparadas para no exponer datos sensibles.
+          </p>
+        </div>
+      </section>
+
+      <section class="method section" id="metodo" aria-labelledby="method-title">
+        <div class="shell method-grid">
+          <div class="method-intro">
+            <p class="eyebrow">Cómo trabajamos</p>
+            <h2 id="method-title">Un proceso claro, <em>sin sorpresas.</em></h2>
+            <p>
+              Trabajamos en etapas cortas, con decisiones compartidas y avances que puedes ver.
+              Menos promesas, más entregas concretas.
+            </p>
+            <a class="btn btn-lime" href={mailto('Conversemos sobre tu proyecto')}>Conversemos <span aria-hidden="true">↗</span></a>
+            <p class="method-note">
+              <span aria-hidden="true">✳</span>
+              Documentamos cada entrega para que el conocimiento quede contigo.
+            </p>
+          </div>
+
+          <ol class="steps">
+            {steps.map(([title, copy], index) => (
+              <li class="step">
+                <span class="step-num">0{index + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+                <span class="step-arrow" aria-hidden="true">↗</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="principles section" aria-labelledby="principles-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Por qué Rootsware</p>
+              <h2 id="principles-title">Un equipo cercano, <em>sin cajas negras.</em></h2>
+            </div>
+            <p>
+              No somos una agencia que desaparece después de la entrega. Somos el equipo técnico que te acompaña
+              a decidir, construir y mantener.
+            </p>
+          </div>
+
+          <div class="principle-grid">
+            {principles.map(([number, title, copy]) => (
+              <article class="principle">
+                <span>{number}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section" id="preguntas" aria-labelledby="faq-title">
+        <div class="shell faq-grid">
+          <div class="faq-intro">
+            <p class="eyebrow">Antes de empezar</p>
+            <h2 id="faq-title">Preguntas <em>frecuentes.</em></h2>
+            <p>
+              Si no encuentras lo que buscas, escríbenos. Respondemos con lenguaje simple y sin compromiso.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            {faqs.map((faq) => (
+              <details class="faq-item">
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="contact-panel">
+            <div class="contact-copy">
+              <p class="eyebrow">El siguiente paso</p>
+              <h2 id="contact-title">¿Qué te gustaría <em>simplificar?</em></h2>
+              <p>
+                Cuéntanos qué proceso te está quitando tiempo o qué idea necesitas poner en marcha.
+                Te respondemos con una primera lectura del desafío.
+              </p>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-label">Escríbenos</span>
+              <a class="contact-mail" href={mailto('Cuéntanos tu desafío')}>
+                {site.email}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p>Sin formularios largos. Una conversación honesta es suficiente para empezar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="footer"><div class="shell footer-layout"><a class="brand footer-brand" href="#inicio"><span class="brand-symbol"><BrandMark /></span><span class="brand-name">Rootsware<span class="brand-dot">.</span></span></a><p>Software e infraestructura<br />para necesidades reales.</p><span class="copyright">© {new Date().getFullYear()} Rootsware · Chile</span><a class="back-top" href="#inicio">Volver arriba ↑</a></div></footer>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Rootsware, volver al inicio">
+            <span class="brand-symbol"><BrandMark /></span>
+            <span class="brand-name">Rootsware<span class="brand-dot">.</span></span>
+          </a>
+          <p>Software, plataformas e infraestructura<br />para necesidades reales.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Enlaces del pie de página">
+          <a href="#servicios">Qué hacemos</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#metodo">Cómo trabajamos</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+
+        <div class="footer-meta">
+          <a href={mailto()}>{site.email}</a>
+          <span>Hecho en Chile · © {new Date().getFullYear()} Rootsware</span>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
-<style>
-.landing{--paper:#f7f5ed;--white:#fffef9;--green:#143b2e;--deep:#0d2b21;--ink:#202d26;--muted:#5e6b61;--lime:#d2eb7b;--line:#dce0d5;background:var(--paper);color:var(--ink);font-size:16px}.landing .shell{width:min(1240px,calc(100% - 64px));margin-inline:auto}.landing a{color:inherit}.landing .topbar{height:82px;position:sticky;top:0;z-index:20;background:rgba(247,245,237,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,59,46,.1)}.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between}.landing .brand{display:inline-flex;gap:10px;align-items:center;text-decoration:none;color:var(--green)}.landing .brand-symbol{width:34px;height:34px;border:0}.landing .brand-symbol svg{width:34px;height:34px}.landing .brand-name{font-size:1.25rem;font-weight:780;letter-spacing:-.06em}.brand-dot{color:#9aaa4f}.topbar nav{display:flex;gap:36px;margin-left:auto;margin-right:46px}.topbar nav a,.top-cta{font-size:.85rem;font-weight:650;text-decoration:none}.topbar nav a{color:var(--muted)}.topbar nav a:hover{color:var(--green)}.top-cta{padding:12px 18px;border:1px solid rgba(20,59,46,.24);border-radius:3px;color:var(--green)}.top-cta span{margin-left:15px}.hero{position:relative;overflow:hidden;padding:76px 0 0;background:var(--paper)}.hero-layout{min-height:510px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:36px}.hero-text{position:relative;z-index:2;padding:15px 0 60px}.landing .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 24px;color:var(--green);font-size:.69rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}.landing .eyebrow i{width:19px;height:2px;background:#a7bd50}.landing h1,.landing h2,.landing h3,.landing p{margin-top:0}.hero h1{max-width:670px;margin-bottom:26px;color:var(--deep);font-size:clamp(3.4rem,6.4vw,6.4rem);line-height:.98;font-weight:690;letter-spacing:-.075em}.hero h1 em,.landing h2 em{color:var(--green);font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}.hero h1 em{display:block;margin-top:8px}.hero-lede{max-width:510px;color:var(--muted);font-size:1.08rem;line-height:1.75}.hero-buttons{display:flex;align-items:center;gap:25px;margin-top:30px}.pill-button{display:inline-flex;align-items:center;gap:28px;min-height:50px;padding:0 21px;border-radius:3px;text-decoration:none;font-size:.87rem;font-weight:670}.pill-button.dark{background:var(--green);color:white}.pill-button span{font-size:1rem}.under-link{display:inline-flex;gap:11px;align-items:center;color:var(--green);font-size:.87rem;font-weight:650;text-decoration:none;border-bottom:1px solid #acb9a7;padding-bottom:4px}.hero-proof{display:flex;align-items:center;gap:11px;margin-top:46px;color:var(--muted);font-size:.82rem}.hero-proof p{margin:0}.hero-proof strong{color:var(--green)}.proof-mark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e7edda;color:var(--green)}.hero-art{height:480px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;left:50%;top:49%;border:1px solid rgba(20,59,46,.16);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg)}.orbit-one{width:390px;height:300px}.orbit-two{width:490px;height:385px;transform:translate(-50%,-50%) rotate(29deg);border-style:dashed}.art-core{width:143px;height:143px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:var(--green);color:var(--lime);box-shadow:0 0 0 14px rgba(20,59,46,.06)}.art-core svg{width:40px;height:40px}.art-core span{font-size:.56rem;line-height:1.15;letter-spacing:.23em;font-weight:750;text-align:center}.art-node{position:absolute;z-index:3;display:flex;flex-direction:column;justify-content:center;width:92px;height:92px;padding:13px;border:1px solid rgba(20,59,46,.2);border-radius:50%;background:var(--white);box-shadow:0 12px 32px rgba(22,52,38,.07);color:var(--green)}.art-node b{font-family:Georgia,serif;font-size:1.45rem;line-height:1;font-weight:400}.art-node span{margin-top:4px;font-size:.48rem;letter-spacing:.12em;font-weight:750}.node-one{left:14%;top:18%}.node-two{right:13%;top:17%}.node-three{left:10%;bottom:15%}.node-four{right:10%;bottom:13%}.art-spark{position:absolute;color:#a5b44e;font-size:1.8rem}.spark-one{right:18%;top:36%}.spark-two{left:21%;bottom:31%;font-size:1.2rem}.art-caption{position:absolute;right:2%;bottom:1%;color:var(--muted);font:italic 1rem Georgia,serif;line-height:1.4}.hero-bottom{height:64px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);font-size:.63rem;letter-spacing:.13em;font-weight:750;color:#6a776d}.hero-bottom>i{width:4px;height:4px;border-radius:50%;background:#a7bd50}.hero-location{margin-left:auto;letter-spacing:.03em;text-transform:none;font-size:.76rem;font-weight:600}.hero-location b{margin-left:6px;color:var(--green)}.intro-section{padding:112px 0 120px;background:var(--white)}.intro-layout{display:grid;grid-template-columns:.65fr 1.5fr .55fr;gap:50px;align-items:start}.intro-layout>.eyebrow{margin-top:12px}.landing h2{color:var(--deep);font-size:clamp(2.7rem,5vw,5rem);line-height:1.03;letter-spacing:-.07em;font-weight:650}.intro-layout h2{max-width:700px;margin-bottom:27px}.intro-copy{max-width:640px;color:var(--muted);font-size:1rem;line-height:1.85;margin-bottom:25px}.intro-aside{align-self:end;justify-self:end;padding:20px 0 4px 23px;border-left:1px solid var(--line)}.aside-number{font:italic 4.5rem/.8 Georgia,serif;color:var(--green)}.aside-number span{color:#a7bd50}.intro-aside p{margin:15px 0 0;color:var(--muted);font-size:.76rem;line-height:1.6}.services-section{padding:110px 0 120px;background:#e9eee5}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:56px}.section-heading h2{max-width:650px;margin:0}.section-heading>p{max-width:340px;margin:0 0 5px;color:var(--muted);font-size:.95rem;line-height:1.75}.service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.service-card{grid-column:span 2;min-height:260px;padding:24px 24px 21px;background:rgba(255,254,249,.7);border:1px solid rgba(20,59,46,.12);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}.service-card:nth-child(4){grid-column:2/span 2}.service-card:hover{transform:translateY(-4px);border-color:rgba(20,59,46,.45)}.service-top{display:flex;justify-content:space-between;color:#7b897d;font-size:.68rem;letter-spacing:.1em}.service-plus{font-size:1rem;color:#9eaa55}.service-card h3{margin:31px 0 12px;color:var(--green);font-size:1.26rem;letter-spacing:-.035em}.service-card>p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.65}.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}.tag-list span,.project-modules span{padding:5px 8px;border:1px solid rgba(20,59,46,.13);border-radius:2px;color:#68766b;font-size:.59rem;letter-spacing:.03em}.projects-section{padding:112px 0 106px;background:var(--paper)}.project-heading{margin-bottom:48px}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.project-card{overflow:hidden;background:var(--white);border:1px solid rgba(20,59,46,.12)}.project-visual{height:315px;position:relative;overflow:hidden;padding:24px 25px 0;background:#dce9df}.project-card.sand .project-visual{background:#e9e2d2}.window-bar{position:relative;height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#fffef9;border-radius:5px 5px 0 0}.window-bar>span{width:5px;height:5px;border-radius:50%;background:#c4cec1}.window-bar small{margin-left:auto;color:#849184;font-size:.43rem;letter-spacing:.12em}.mock-ui{height:280px;display:flex;background:#f9faf6;box-shadow:0 7px 28px rgba(15,45,31,.12)}.mock-ui aside{width:15%;display:flex;align-items:center;flex-direction:column;gap:16px;padding:15px 8px;background:#173e30}.mock-ui aside svg{width:25px;height:25px;color:#d2eb7b;margin-bottom:5px}.mock-ui aside i{width:58%;height:5px;border-radius:5px;background:rgba(255,255,255,.34)}.mock-main{flex:1;padding:19px 20px}.mock-kicker{font-size:.42rem;font-weight:700;letter-spacing:.12em;color:#8a968b}.mock-title{width:36%;height:9px;margin-top:9px;background:#274b3a;border-radius:3px}.mock-stats{display:flex;gap:8px;margin-top:14px}.mock-stats i{height:42px;flex:1;background:white;border:1px solid #e8ece5;border-radius:3px}.mock-chart{height:82px;margin-top:10px;padding:12px 16px 0;display:flex;align-items:end;justify-content:space-between;background:white;border:1px solid #e8ece5}.mock-chart div{width:7%;height:var(--h,40%);background:#9eb35e;border-radius:2px 2px 0 0}.mock-chart div:nth-child(2){height:57%}.mock-chart div:nth-child(3){height:42%}.mock-chart div:nth-child(4){height:73%}.mock-chart div:nth-child(5){height:58%}.mock-chart div:nth-child(6){height:82%}.mock-chart div:nth-child(7){height:65%}.mock-chart div:nth-child(8){height:94%}.mock-rows{display:flex;flex-direction:column;gap:6px;margin-top:9px}.mock-rows i{height:8px;background:#fff;border:1px solid #e8ece5;border-radius:2px}.visual-note{position:absolute;right:34px;bottom:13px;font-size:.48rem;font-weight:750;letter-spacing:.11em;color:rgba(20,59,46,.57)}.project-copy{padding:25px 27px 29px}.project-sector{margin:0 0 10px;color:#728174;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.project-copy h3{margin:0 0 10px;color:var(--green);font-size:1.55rem;letter-spacing:-.045em}.project-copy>p:not(.project-sector){max-width:480px;color:var(--muted);font-size:.86rem;line-height:1.65}.project-modules{display:flex;gap:7px;margin-top:19px}.privacy-note{display:flex;align-items:center;gap:10px;margin:24px 0 0;color:#657267;font-size:.74rem}.privacy-note span{color:#9dad50}.method-section{padding:112px 0;background:var(--green);color:#f4f3e9}.method-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:105px}.method-section .eyebrow{color:#d8e1ca}.method-section h2{max-width:450px;margin-bottom:20px;color:#fffdf5}.method-section h2 em{color:var(--lime)}.method-intro>p:not(.eyebrow){max-width:400px;color:rgba(255,255,255,.72);font-size:.94rem;line-height:1.75}.pill-button.light{margin-top:17px;background:var(--lime);color:var(--deep)}.steps-list{margin:0;padding:0;list-style:none}.steps-list li{display:grid;grid-template-columns:45px 1fr 22px;gap:18px;align-items:start;padding:22px 0;border-top:1px solid rgba(255,255,255,.23)}.steps-list li:last-child{border-bottom:1px solid rgba(255,255,255,.23)}.step-index{padding-top:4px;color:var(--lime);font:italic 1rem Georgia,serif}.steps-list h3{margin:0 0 5px;color:#fffdf5;font-size:1.17rem;letter-spacing:-.02em}.steps-list p{max-width:470px;margin:0;color:rgba(255,255,255,.68);font-size:.83rem;line-height:1.6}.step-arrow{color:var(--lime)}.contact-section{padding:108px 0;background:#e7eddf}.contact-layout{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:90px}.contact-layout h2{max-width:650px;margin-bottom:20px}.contact-layout>div>p:last-child{max-width:480px;color:var(--muted);line-height:1.7}.contact-card{position:relative;display:flex;flex-direction:column;gap:19px;padding:31px 36px;background:var(--white);border:1px solid rgba(20,59,46,.16);text-decoration:none;transition:transform .2s}.contact-card:hover{transform:translateY(-3px)}.contact-card>span{color:#728174;font-size:.64rem;font-weight:750;letter-spacing:.14em}.contact-card strong{color:var(--green);font-size:clamp(1.15rem,2vw,1.7rem);letter-spacing:-.035em}.contact-card i{position:absolute;right:32px;bottom:29px;font-style:normal;color:#83954a}.footer{padding:35px 0;background:var(--deep);color:#f5f3e9}.footer-layout{display:flex;align-items:center;gap:30px}.footer-brand{color:#f5f3e9!important}.footer-brand .brand-dot{color:var(--lime)}.footer-layout>p{margin:0;color:rgba(255,255,255,.63);font-size:.72rem;line-height:1.55}.copyright{margin-left:auto;color:rgba(255,255,255,.55);font-size:.7rem}.back-top{color:#f5f3e9;font-size:.73rem;text-decoration:none}.landing :where(a,summary):focus-visible{outline:3px solid #91a74b;outline-offset:4px}@media(max-width:900px){.landing .shell{width:min(100% - 42px,680px)}.topbar nav{gap:19px;margin-right:22px}.hero-layout{grid-template-columns:1fr 0.8fr;gap:5px}.hero h1{font-size:clamp(3.3rem,8vw,5rem)}.hero-art{transform:scale(.85);margin-inline:-38px}.intro-layout{grid-template-columns:1fr 1.6fr;gap:25px}.intro-aside{display:none}.service-card{grid-column:span 3}.service-card:nth-child(4){grid-column:span 3}.service-card:last-child{grid-column:2/span 4}.method-layout{gap:48px}.contact-layout{gap:40px}}@media(max-width:620px){.landing .shell{width:calc(100% - 38px)}.landing .topbar{height:70px}.topbar nav{display:none}.top-cta{padding:10px 13px;font-size:.77rem}.hero{padding-top:40px}.hero-layout{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-text{padding:18px 0 0}.landing .eyebrow{font-size:.61rem;margin-bottom:19px}.hero h1{font-size:clamp(3.3rem,14vw,5rem);max-width:550px}.hero-lede{font-size:.95rem;line-height:1.7}.hero-buttons{align-items:flex-start;flex-direction:column;gap:17px}.hero-proof{margin-top:28px}.hero-art{height:300px;transform:none;margin:8px -18px 0;overflow:hidden}.orbit-one{width:290px;height:225px}.orbit-two{width:365px;height:285px}.art-core{width:112px;height:112px}.art-core svg{width:31px}.art-node{width:73px;height:73px;padding:10px}.art-node b{font-size:1.15rem}.art-node span{font-size:.4rem}.node-one{left:12%;top:14%}.node-two{right:11%;top:12%}.node-three{left:9%;bottom:10%}.node-four{right:9%;bottom:9%}.art-caption{right:3%;bottom:0;font-size:.78rem}.hero-bottom{height:57px;gap:8px;font-size:.49rem;letter-spacing:.08em}.hero-location{font-size:.61rem}.intro-section,.services-section,.projects-section,.method-section,.contact-section{padding:78px 0}.intro-layout{display:block}.intro-layout>.eyebrow{margin-bottom:20px}.landing h2{font-size:clamp(2.7rem,11vw,4rem)}.intro-layout h2{margin-bottom:19px}.intro-copy{font-size:.93rem}.intro-aside{display:none}.section-heading{display:block;margin-bottom:33px}.section-heading>p{margin-top:18px;font-size:.88rem}.service-grid{display:block}.service-card,.service-card:nth-child(4),.service-card:last-child{min-height:0;margin-bottom:11px;padding:21px}.service-card h3{margin-top:23px}.tag-list{padding-top:15px}.project-grid{grid-template-columns:1fr;gap:17px}.project-visual{height:260px;padding:20px 15px 0}.mock-ui{height:230px}.mock-main{padding:14px}.mock-chart{height:63px}.project-copy{padding:21px}.project-copy h3{font-size:1.35rem}.method-layout,.contact-layout{grid-template-columns:1fr;gap:37px}.method-section h2{max-width:370px}.steps-list li{grid-template-columns:36px 1fr 18px;gap:12px}.contact-card{padding:26px 23px}.contact-card strong{font-size:1.3rem}.footer-layout{flex-wrap:wrap;gap:16px}.footer-layout>p{font-size:.67rem}.copyright{width:calc(100% - 125px);margin-left:0}.back-top{margin-left:auto}.privacy-note{align-items:flex-start;font-size:.69rem}}
-</style>

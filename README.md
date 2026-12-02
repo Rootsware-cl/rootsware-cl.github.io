@@ -17,8 +17,12 @@ conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
 - Lima (`#d2eb7b`) en acentos pequeños y terracota (`#a6533b`) en etiquetas.
 - Tipografía del sistema: sans para interfaz y serif local para el acento editorial.
 - Marca propia en SVG: una estructura que se ramifica y termina en módulos.
-- El wordmark del navbar alterna variantes tipográficas con un scramble rápido tipo matrix solo en las letras que cambian: las variantes permanecen cerca de 3 s y `Rootsware` 5 s. `aria-label="Rootsware"` queda fijo y no hay animación si el sistema pide movimiento reducido.
-- Sin fuentes externas ni APIs externas; el único JavaScript es el del wordmark del navbar.
+- La portada y el resto de la landing viven en `src/pages/index.astro`, con su sistema visual en
+  `src/styles/landing.css`. Los iconos de servicios y las vistas de casos están en
+  `src/components/ServiceIcon.astro` y `src/components/CaseVisual.astro`.
+- Sin fuentes externas ni APIs externas. La landing es estática; el único JavaScript es un manejador
+  inline que cierra el menú móvil al elegir una sección. Las animaciones decorativas respetan
+  `prefers-reduced-motion`.
 
 Todos los valores están definidos como variables CSS en `src/styles/global.css`.
 
@@ -38,10 +42,10 @@ El correo y los enlaces de navegación se centralizan en `src/data/site.js`.
 
 ## Preparar capturas para el portafolio
 
-El portafolio muestra placeholders abstractos hasta que haya capturas autorizadas para publicación.
-Antes de añadir imágenes, elimina cualquier información personal o clínica. `src/components/ProjectVisual.astro`
+El portafolio muestra vistas ilustrativas hasta que haya capturas autorizadas para publicación. Antes
+de añadir imágenes, elimina cualquier información personal o clínica. `src/components/CaseVisual.astro`
 detecta automáticamente si el archivo está presente en `public/images/`: si existe, muestra la
-imagen; si no, mantiene el placeholder claramente identificado.
+imagen; si no, mantiene la vista ilustrativa claramente identificada.
 
 Nombres de archivo esperados:
 

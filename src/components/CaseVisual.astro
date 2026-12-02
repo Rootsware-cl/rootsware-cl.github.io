@@ -1,0 +1,63 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { asset } from '../data/site.js';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  id: string;
+  label?: string;
+  image?: string;
+  alt?: string;
+}
+
+const { id, label = 'Panel de gestión', image, alt = '' } = Astro.props;
+
+// Si la captura existe en public/, se muestra en lugar de la vista ilustrativa.
+const hasImage = Boolean(image && existsSync(resolve(process.cwd(), 'public', image)));
+const src = hasImage ? asset(image as string) : '';
+---
+
+{
+  hasImage ? (
+    <img class="case-image" src={src} alt={alt} loading="lazy" decoding="async" />
+  ) : (
+    <>
+      <div class="ui-shot" aria-hidden="true">
+        <div class="ui-bar">
+          <i></i><i></i><i></i>
+          <small>PLATAFORMA · {id}</small>
+        </div>
+        <div class="ui-body">
+          <div class="ui-side">
+            <BrandMark />
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ui-main">
+            <div class="ui-head">
+              <span class="ui-pill">{label}</span>
+              <span class="ui-avatar"></span>
+            </div>
+            <div class="ui-kpis">
+              <div class="ui-kpi"><small>Pacientes</small><i style="--w: 72%"></i><em></em></div>
+              <div class="ui-kpi"><small>Agenda</small><i style="--w: 54%"></i><em></em></div>
+              <div class="ui-kpi"><small>Gestión</small><i style="--w: 64%"></i><em></em></div>
+            </div>
+            <div class="ui-chart">
+              <i style="--h: 38%"></i>
+              <i style="--h: 56%"></i>
+              <i style="--h: 44%"></i>
+              <i style="--h: 72%"></i>
+              <i style="--h: 60%"></i>
+              <i style="--h: 84%"></i>
+              <i style="--h: 68%"></i>
+              <i style="--h: 94%"></i>
+            </div>
+            <div class="ui-rows"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <span class="ui-note">Interfaz ilustrativa</span>
+    </>
+  )
+}
