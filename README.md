@@ -2,11 +2,10 @@
 
 **Software e infraestructura para necesidades reales.**
 
-Rootsware diseña y desarrolla software a medida para organizaciones con necesidades distintas:
-sistemas internos, aplicaciones móviles y web, aulas virtuales con Moodle, tiendas en línea y
-plataformas web. También configura y mantiene la infraestructura que hace funcionar esos servicios:
-dominios, DNS, correo, servidores, despliegues y entornos. Los proyectos de salud y rehabilitación
-son ejemplos de experiencia previa, no un listado cerrado de rubros.
+Rootsware diseña, desarrolla y mantiene software para organizaciones con necesidades distintas:
+sistemas a medida, aplicaciones web y móviles, aulas virtuales con Moodle y tiendas en línea con
+WooCommerce. También configura y mantiene la infraestructura que hace funcionar esos servicios:
+dominios, DNS, correo, servidores, despliegues y entornos.
 
 El sitio explica qué puede construir Rootsware, cómo define cada solución y cómo iniciar una
 conversación. El único canal de contacto del sitio es **hola@rootsware.cl**.
@@ -37,32 +36,23 @@ npm run preview  # revisa dist/ localmente
 
 El correo y los enlaces de navegación se centralizan en `src/data/site.js`.
 
-## Reemplazar las capturas ilustrativas
+## Preparar capturas para el portafolio
 
-El portafolio «Experiencia en proyectos» muestra las capturas en un carrusel con flechas, puntos y un
-botón «Expandir» que abre una vista ampliada. La sección «Soluciones en contexto» usa espacios
-ilustrativos hechos con CSS mientras no existan capturas reales. `src/components/ProjectVisual.astro`
+El portafolio muestra placeholders abstractos hasta que haya capturas autorizadas para publicación.
+Antes de añadir imágenes, elimina cualquier información personal o clínica. `src/components/ProjectVisual.astro`
 detecta automáticamente si el archivo está presente en `public/images/`: si existe, muestra la
-imagen; si no, mantiene el placeholder sin enlaces rotos. No hay que editar el componente.
+imagen; si no, mantiene el placeholder claramente identificado.
 
 Nombres de archivo esperados:
 
 | Archivo en `public/images/` | Sección |
 | --- | --- |
-| `software-rehabilitacion.webp` | Captura 1 del carrusel de rehabilitación |
-| `software-rehabilitacion-2.webp` | Captura 2 del carrusel de rehabilitación |
-| `software-rehabilitacion-3.webp` | Captura 3 del carrusel de rehabilitación |
-| `software-rehabilitacion-4.webp` | Captura 4 del carrusel de rehabilitación |
-| `software-centro-medico.webp` | Software para centros médicos |
-| `app-movil.webp` | Aplicaciones móviles |
-| `aula-virtual-moodle.webp` | Aulas virtuales con Moodle |
-| `infraestructura.webp` | Infraestructura y arquitectura cloud |
+| `proyecto-centro-rehabilitacion.webp` | Sistema para un centro de rehabilitación |
+| `proyecto-centro-medico.webp` | Sistema para un centro médico |
 
 Las imágenes se renderizan con `object-fit: cover` y texto alternativo descriptivo definido en
-`src/pages/index.astro`. Las leyendas dicen «Captura del proyecto próximamente · Vista ilustrativa»
-mientras no existe el archivo; al agregarlo, se muestra el texto alternativo como leyenda. Las cuatro
-capturas de rehabilitación ya están incluidas en `public/images/`; la de centro médico sigue en
-espera. La carpeta original de capturas se ignora en Git y no se publica.
+`src/pages/index.astro`. Al agregar una captura, se muestra el texto alternativo como leyenda. Las
+imágenes anteriores se retiraron del sitio porque contenían información identificable.
 
 ## Publicación en GitHub Pages
 

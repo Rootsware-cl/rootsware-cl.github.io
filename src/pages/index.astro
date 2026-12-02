@@ -7,21 +7,21 @@ import ProjectVisual from '../components/ProjectVisual.astro';
 
 const focusAreas = [
   'Software a medida',
-  'Aplicaciones y plataformas',
-  'Moodle',
-  'WooCommerce',
-  'Arquitectura cloud',
+  'Aplicaciones web y móviles',
+  'Moodle y aprendizaje',
+  'WooCommerce y ventas',
+  'Arquitectura tecnológica',
   'Infraestructura',
 ];
 
 const services = [
   {
     title: 'Software a medida',
-    copy: 'Diseñamos y desarrollamos sistemas digitales según los procesos y objetivos de cada organización. Desde herramientas internas hasta plataformas que apoyan la prestación de un servicio, las funciones se definen junto con quienes las necesitan.',
+    copy: 'Diseñamos sistemas para apoyar procesos, organizar información o habilitar servicios. Las funciones y el alcance se definen junto con cada organización.',
   },
   {
-    title: 'Aplicaciones móviles y web',
-    copy: 'Creamos aplicaciones y plataformas para facilitar gestiones, ofrecer servicios digitales o conectar a una organización con las personas que la utilizan. El alcance y la tecnología se eligen según el proyecto.',
+    title: 'Aplicaciones y plataformas web',
+    copy: 'Creamos herramientas web y móviles para facilitar tareas, ofrecer servicios o conectar a una organización con las personas que los utilizan.',
   },
   {
     title: 'Aulas virtuales con Moodle',
@@ -39,33 +39,20 @@ const services = [
 
 const experience = [
   {
-    label: '01 · Rehabilitación',
-    title: 'Software para centros de rehabilitación',
-    copy: 'Una herramienta digital para apoyar la gestión de personas, atenciones, planes de trabajo e información del centro.',
+    label: 'Sistema para un centro de rehabilitación',
+    title: 'Gestión y procesos propios del centro',
+    copy: 'Software desarrollado para apoyar la gestión y los procesos propios del centro.',
     variant: 'rehabilitacion',
-    gallery: [
-      { image: 'images/software-rehabilitacion.webp', alt: 'Captura del software para centros de rehabilitación' },
-      { image: 'images/software-rehabilitacion-2.webp', alt: 'Captura adicional del software para centros de rehabilitación' },
-      { image: 'images/software-rehabilitacion-3.webp', alt: 'Otra vista del software para centros de rehabilitación' },
-      { image: 'images/software-rehabilitacion-4.webp', alt: 'Vista ampliada del software para centros de rehabilitación' },
-      { image: 'images/software-rehabilitacion-5.webp', alt: 'Vista del seguimiento en el software para centros de rehabilitación' },
-    ],
+    image: 'images/proyecto-centro-rehabilitacion.webp',
+    alt: 'Vista ilustrativa de un sistema desarrollado para un centro de rehabilitación',
   },
   {
-    label: '02 · Salud',
-    title: 'Software para centros médicos',
-    copy: 'Una solución para apoyar procesos cotidianos del centro, como la agenda, la información de atención y las tareas administrativas.',
+    label: 'Sistema para un centro médico',
+    title: 'Apoyo a la operación y gestión del centro',
+    copy: 'Software desarrollado para apoyar procesos de operación y gestión del centro.',
     variant: 'medico',
-    gallery: [
-      { image: 'images/software-centro-medico.webp', alt: 'Captura del software para centros médicos' },
-      { image: 'images/software-centro-medico-2.webp', alt: 'Vista general del software para centros médicos' },
-      { image: 'images/software-centro-medico-3.webp', alt: 'Vista de pacientes en el software para centros médicos' },
-      { image: 'images/software-centro-medico-4.webp', alt: 'Vista de boxes en el software para centros médicos' },
-      { image: 'images/software-centro-medico-5.webp', alt: 'Vista de profesionales en el software para centros médicos' },
-      { image: 'images/software-centro-medico-6.webp', alt: 'Vista de configuración en el software para centros médicos' },
-      { image: 'images/software-centro-medico-7.webp', alt: 'Vista de agenda en el software para centros médicos' },
-      { image: 'images/software-centro-medico-8.webp', alt: 'Vista de sala de espera en el software para centros médicos' },
-    ],
+    image: 'images/proyecto-centro-medico.webp',
+    alt: 'Vista ilustrativa de un sistema desarrollado para un centro médico',
   },
 ] as const;
 
@@ -125,28 +112,32 @@ const steps = [
 
 const faqs = [
   {
-    q: '¿Qué tipo de proyectos puede desarrollar Rootsware?',
-    a: 'Trabajamos en software a medida para distintas organizaciones: sistemas internos, aplicaciones móviles y web, aulas virtuales con Moodle, tiendas con WooCommerce y plataformas web. También realizamos trabajo de infraestructura y arquitectura cloud. Los proyectos de salud y rehabilitación son ejemplos de esa experiencia.',
+    q: '¿Qué tipo de software puede desarrollar Rootsware?',
+    a: 'Desarrollamos sistemas a medida, aplicaciones web y móviles, plataformas de aprendizaje con Moodle y tiendas en línea con WooCommerce.',
   },
   {
-    q: '¿Puedo consultar si tengo un sistema que ya está en marcha?',
-    a: 'Sí. Podemos revisar lo que existe, entender en qué estado está y conversar sobre mejoras, integraciones o siguientes etapas.',
+    q: '¿Puedo consultar una idea que todavía no está completamente definida?',
+    a: 'Sí. Podemos conversar sobre el problema, el contexto y las prioridades para aclarar qué alcance tendría sentido.',
   },
   {
-    q: '¿Cómo se definen las funciones de un software para un centro de salud?',
-    a: 'Se definen con el centro a partir de sus procesos, su contexto y el alcance acordado. El software apoya la operación, pero no reemplaza el criterio del equipo profesional.',
+    q: '¿Se puede mejorar o ampliar un sistema que ya está en funcionamiento?',
+    a: 'Podemos revisar lo que existe y conversar sobre posibles mejoras, integraciones o siguientes etapas.',
   },
   {
     q: '¿Qué se puede hacer con Moodle?',
-    a: 'Podemos implementar, configurar y personalizar aulas virtuales para cursos y capacitación, incluyendo la organización de cursos, perfiles de usuarios y recursos de aprendizaje según el proyecto.',
+    a: 'Implementarlo, configurarlo y personalizarlo para cursos, capacitación y aprendizaje en línea, según las necesidades de la organización.',
   },
   {
-    q: '¿Qué incluye el trabajo de infraestructura?',
-    a: 'Puede incluir servidores VPS, dominios y DNS, correo, despliegues, revisión de infraestructura y arquitectura cloud. El alcance y las medidas de operación se acuerdan según cada caso.',
+    q: '¿Qué incluye un servicio de infraestructura?',
+    a: 'Puede incluir dominios, DNS, servidores, despliegues, entornos y servicios de correo, de acuerdo con el alcance definido.',
+  },
+  {
+    q: '¿Cómo se define el alcance de un proyecto?',
+    a: 'Se conversa a partir de la necesidad, las personas usuarias, las prioridades y el contexto técnico existente.',
   },
   {
     q: '¿Cómo empezamos una conversación?',
-    a: 'Escríbenos a hola@rootsware.cl y cuéntanos qué necesitas resolver. Con esa información podemos definir una primera conversación.',
+    a: 'Escríbenos a hola@rootsware.cl y cuéntanos brevemente qué necesitas o qué te gustaría explorar.',
   },
 ];
 ---
@@ -159,7 +150,7 @@ const faqs = [
     <meta name="theme-color" content="#143b2e" />
     <meta
       name="description"
-      content="Rootsware desarrolla software para centros de salud y rehabilitación, aplicaciones móviles, aulas virtuales y plataformas web. También configura y mantiene infraestructura tecnológica."
+      content="Rootsware diseña, desarrolla y mantiene software para organizaciones con necesidades distintas, junto con aplicaciones, plataformas e infraestructura tecnológica."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Rootsware — Software e infraestructura para necesidades reales" />
@@ -214,28 +205,30 @@ const faqs = [
           <div class="hero-copy">
             <p class="eyebrow">Desarrollo de software e infraestructura</p>
             <h1 id="hero-title">
-              Software que se ajusta a tu operación.
-              <span class="hero-accent">Infraestructura que la sostiene.</span>
+              Software e infraestructura
+              <span class="hero-accent">para necesidades reales.</span>
             </h1>
             <p class="hero-lede">
-              Rootsware diseña y desarrolla software a medida para organizaciones con necesidades
-              distintas: sistemas para ordenar procesos, aplicaciones, plataformas de aprendizaje y
-              tiendas en línea. También configura y mantiene la infraestructura que las hace funcionar.
+              Rootsware diseña, desarrolla y mantiene soluciones digitales para organizaciones con
+              desafíos distintos. Creamos software a medida, aplicaciones, plataformas de aprendizaje y
+              tiendas en línea, y también trabajamos en la infraestructura que permite operarlas.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href={mailto('Consulta de proyecto')}>
                 Conversemos sobre tu proyecto
                 <span class="arrow" aria-hidden="true"></span>
               </a>
-              <a class="button button-quiet" href="#soluciones">Ver soluciones</a>
+              <a class="button button-quiet" href="#soluciones">Conoce nuestras capacidades</a>
             </div>
-            <p class="hero-note">El alcance se define con cada organización: no hay una fórmula fija.</p>
+            <p class="hero-note">
+              Cada proyecto se define a partir de su contexto, sus usuarios y sus prioridades.
+            </p>
           </div>
 
           <div class="hero-visual">
             <SystemMap />
             <p class="hero-visual-caption">
-              <span aria-hidden="true">↳</span> Una base clara permite que cada solución crezca.
+              <span aria-hidden="true">↳</span> Tecnología elegida según cada contexto.
             </p>
           </div>
         </div>
@@ -245,17 +238,17 @@ const faqs = [
         <div class="wrap summary-grid">
           <div>
             <p class="eyebrow">Qué hacemos</p>
-            <h2 id="summary-title">De la necesidad a un sistema en funcionamiento.</h2>
+            <h2 id="summary-title">De una necesidad concreta a una solución en funcionamiento.</h2>
           </div>
           <div class="summary-body">
             <p>
-              Rootsware puede participar en distintas etapas: entender la necesidad, definir la solución,
-              diseñar su arquitectura, desarrollarla, configurarla, publicarla y apoyar su evolución o
-              mantenimiento.
+              Podemos participar en distintas etapas del proyecto: entender la necesidad, definir el
+              alcance, diseñar la arquitectura, desarrollar el software, configurar la infraestructura y
+              apoyar su publicación y evolución.
             </p>
             <p>
-              Usamos tecnología práctica y comunicación directa. La solución técnica depende del problema,
-              del uso esperado y del contexto existente.
+              Cada decisión técnica considera el problema, el uso esperado y el contexto que ya existe en
+              la organización.
             </p>
           </div>
         </div>
@@ -271,33 +264,26 @@ const faqs = [
       <section class="section solutions" id="soluciones" aria-labelledby="solutions-title">
         <div class="wrap">
           <div class="build-intro">
-            <p class="eyebrow">Lo que podemos construir</p>
+            <p class="eyebrow">Capacidades</p>
             <div class="build-intro-grid">
-              <h2 id="solutions-title">¿Qué necesitas resolver?</h2>
+              <h2 id="solutions-title">Capacidades para distintos proyectos.</h2>
               <div class="build-intro-copy">
                 <p>
-                  Cada organización y cada idea tienen sus propios desafíos. En Rootsware diseñamos y
-                  desarrollamos software a medida para convertir necesidades concretas en herramientas
-                  digitales. Puede ser un sistema para ordenar un proceso, una aplicación para ofrecer
-                  un servicio, una plataforma de aprendizaje o una solución distinta que todavía está
-                  tomando forma.
+                  Combinamos desarrollo, plataformas e infraestructura según lo que cada organización
+                  necesita resolver.
                 </p>
                 <p>
-                  Primero entendemos qué necesitas y quiénes usarán la solución. Luego definimos contigo
-                  un alcance y un camino técnico que tenga sentido para el proyecto.
+                  El alcance y las tecnologías se definen en conjunto, considerando los objetivos y el
+                  contexto del proyecto.
                 </p>
-                <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
-                  Cuéntanos tu idea
-                  <span class="arrow" aria-hidden="true"></span>
-                </a>
               </div>
             </div>
           </div>
 
           <div class="build-work" aria-labelledby="build-work-title">
             <div class="build-work-head">
-              <p class="eyebrow">Formas de trabajo</p>
-              <h3 id="build-work-title">Capacidades que podemos combinar</h3>
+              <p class="eyebrow">Áreas de trabajo</p>
+              <h3 id="build-work-title">Servicios que se adaptan al alcance acordado</h3>
             </div>
             <div class="build-grid">
               {services.map((service, index) => (
@@ -310,14 +296,20 @@ const faqs = [
             </div>
           </div>
 
-          <section class="portfolio" aria-labelledby="experience-title">
+        </div>
+      </section>
+
+      <section class="section projects" id="proyectos" aria-labelledby="projects-title">
+        <div class="wrap">
+          <div class="portfolio">
             <div class="portfolio-head">
-              <p class="eyebrow">Experiencia en proyectos</p>
-              <h3 id="experience-title">Algunas soluciones que hemos desarrollado</h3>
+              <p class="eyebrow">Proyectos</p>
+              <h2 id="projects-title">Trabajo real, necesidades concretas.</h2>
               <p>
-                Cada proyecto parte de una necesidad distinta. Estos ejemplos muestran parte del
-                trabajo que hemos realizado en salud y rehabilitación. También desarrollamos software
-                a medida para otras ideas, procesos y organizaciones.
+                Cada organización llega con un desafío distinto. Estas vistas ilustrativas muestran
+                parte del software desarrollado junto a organizaciones que confiaron en Rootsware.
+                Las capturas reales se publicarán cuando estén preparadas sin información personal o
+                clínica.
               </p>
             </div>
 
@@ -325,41 +317,16 @@ const faqs = [
               {experience.map((item, index) => (
                 <li class:list={['portfolio-item', index === 1 && 'portfolio-item--reverse']}>
                   <div class="portfolio-visual">
-                    <div class="carousel" data-carousel>
-                      <div class="carousel-viewport">
-                        <div class="carousel-track" data-track>
-                          {item.gallery.map((shot) => (
-                            <div class="carousel-slide">
-                              <ProjectVisual
-                                variant={item.variant}
-                                image={shot.image}
-                                alt={shot.alt}
-                                caption="Captura del proyecto próximamente · Vista ilustrativa"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <div class="carousel-bar">
-                        <p class="carousel-counter" data-counter aria-live="polite"></p>
-                        <div class="carousel-controls">
-                          <button class="carousel-arrow" type="button" data-prev aria-label="Captura anterior">
-                            <span aria-hidden="true">←</span>
-                          </button>
-                          <button class="carousel-arrow" type="button" data-next aria-label="Captura siguiente">
-                            <span aria-hidden="true">→</span>
-                          </button>
-                          <button class="carousel-expand" type="button" data-expand aria-label="Ampliar captura">
-                            Expandir <span aria-hidden="true">⤢</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="carousel-dots" data-dots aria-label="Elegir captura"></div>
-                    </div>
+                    <ProjectVisual
+                      variant={item.variant}
+                      image={item.image}
+                      alt={item.alt}
+                      caption="Captura del proyecto próximamente · Vista ilustrativa"
+                    />
                   </div>
                   <div class="portfolio-copy">
                     <p class="portfolio-meta">{item.label}</p>
-                    <h4>{item.title}</h4>
+                    <h3>{item.title}</h3>
                     <p>{item.copy}</p>
                   </div>
                 </li>
@@ -367,117 +334,16 @@ const faqs = [
             </ol>
 
             <div class="portfolio-close">
-              <p>
-                Estos son algunos ejemplos. Si tienes otra necesidad o una idea distinta, conversemos
-                sobre cómo abordarla.
-              </p>
-              <a class="button button-primary" href={mailto('Conversemos sobre mi proyecto')}>
+              <p>¿Tienes un proyecto distinto en mente? Conversemos sobre lo que necesitas.</p>
+              <a
+                class="button button-primary"
+                href="mailto:hola@rootsware.cl?subject=Conversemos%20sobre%20mi%20proyecto"
+              >
                 Cuéntanos tu idea
                 <span class="arrow" aria-hidden="true"></span>
               </a>
             </div>
-          </section>
-        </div>
-      </section>
-
-      <section class="section projects" id="proyectos" aria-labelledby="projects-title">
-        <div class="wrap">
-          <div class="section-head split-head">
-            <div>
-              <p class="eyebrow">Soluciones en contexto</p>
-              <h2 id="projects-title">Tipos de sistemas que puede abordar Rootsware</h2>
-            </div>
-            <p class="section-intro">
-              Espacios preparados para mostrar capturas reales cuando estén disponibles. Por ahora son
-              vistas ilustrativas: no corresponden a proyectos publicados ni incluyen datos reales.
-            </p>
           </div>
-
-          <div class="project-grid">
-            <article class="project-item project-item--feature">
-              <ProjectVisual
-                variant="rehabilitacion"
-                image="images/software-rehabilitacion.webp"
-                alt="Captura de una interfaz de software para centros de rehabilitación"
-              />
-              <div class="project-copy">
-                <p class="project-type">Software · Rehabilitación</p>
-                <h3>Información de un centro, ordenada en una misma vista</h3>
-                <p>
-                  Una referencia visual de cómo podrían presentarse planes, sesiones y tareas de un
-                  centro. Las funciones reales se acuerdan con cada organización.
-                </p>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <ProjectVisual
-                variant="medico"
-                image="images/software-centro-medico.webp"
-                alt="Captura de una interfaz de software para centros médicos"
-              />
-              <div class="project-copy">
-                <p class="project-type">Software · Centro médico</p>
-                <h3>Agenda y operación cotidiana</h3>
-                <p>
-                  Espacio para una futura captura de una herramienta de apoyo a la atención y a las
-                  tareas administrativas de un centro.
-                </p>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <ProjectVisual
-                variant="movil"
-                image="images/app-movil.webp"
-                alt="Captura ilustrativa de una aplicación móvil"
-              />
-              <div class="project-copy">
-                <p class="project-type">Aplicaciones · Móvil</p>
-                <h3>Servicios digitales en la mano de las personas</h3>
-                <p>
-                  Un espacio reservado para mostrar una aplicación que conecte a una organización con
-                  quienes usan sus servicios.
-                </p>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <ProjectVisual
-                variant="moodle"
-                image="images/aula-virtual-moodle.webp"
-                alt="Captura ilustrativa de un aula virtual configurada con Moodle"
-              />
-              <div class="project-copy">
-                <p class="project-type">Aprendizaje · Moodle</p>
-                <h3>Cursos y recursos en un aula virtual</h3>
-                <p>
-                  Vista de referencia de una plataforma de cursos, con módulos y recursos organizados
-                  según las necesidades de cada proyecto.
-                </p>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <ProjectVisual
-                variant="infraestructura"
-                image="images/infraestructura.webp"
-                alt="Esquema ilustrativo de dominio, servidores, aplicaciones y correo"
-              />
-              <div class="project-copy">
-                <p class="project-type">Infraestructura · Arquitectura</p>
-                <h3>Las capas que hacen funcionar un servicio</h3>
-                <p>
-                  Dominio, servidores, entornos y correo forman parte de la base revisada cuando un
-                  proyecto así lo requiere.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <p class="projects-note">
-            Las vistas son ilustrativas y se reemplazarán por capturas reales cuando estén disponibles.
-          </p>
         </div>
       </section>
 
@@ -485,14 +351,12 @@ const faqs = [
         <div class="wrap infra-grid">
           <div class="infra-intro">
             <p class="eyebrow">Infraestructura</p>
-            <h2 id="infra-title">La base que sostiene un servicio digital</h2>
+            <h2 id="infra-title">La base técnica que sostiene tus servicios digitales.</h2>
             <p>
-              Cuando una organización depende de un sitio, un sistema o un correo, también necesita
-              ordenar el dominio, los servidores y los entornos donde todo corre.
-            </p>
-            <p>
-              Rootsware puede configurar, revisar y mantener esa base con un alcance y un nivel de
-              soporte acordados para cada caso.
+              Un sitio, una aplicación y el correo de una organización dependen de una infraestructura
+              bien configurada. Rootsware puede revisar, configurar y mantener dominios, DNS,
+              servidores, despliegues y servicios de correo, con un alcance acordado según las
+              necesidades de cada organización.
             </p>
             <a class="button button-primary" href={mailto('Consulta de infraestructura')}>
               Hablemos de infraestructura
@@ -554,20 +418,18 @@ const faqs = [
         <div class="wrap about-grid">
           <div>
             <p class="eyebrow">Rootsware</p>
-            <h2 id="about-title">Una empresa de software y servicios tecnológicos.</h2>
+            <h2 id="about-title">Software y tecnología, con criterio y comunicación directa.</h2>
           </div>
           <div class="about-body">
             <p class="about-quote">Primero entender el problema. Después elegir la forma de resolverlo.</p>
             <p>
-              Rootsware diseña, desarrolla y mantiene soluciones digitales para organizaciones con
-              necesidades distintas: equipos de trabajo, procesos internos y servicios que se llevan al
-              entorno digital. También hemos desarrollado software para centros de salud y
-              rehabilitación.
+              Rootsware desarrolla soluciones digitales para organizaciones con necesidades distintas.
+              El trabajo puede incluir análisis, diseño, desarrollo, configuración, publicación y
+              evolución, según cada proyecto.
             </p>
             <p>
-              Puede participar en etapas distintas según el proyecto: análisis, diseño, desarrollo,
-              configuración, publicación y evolución. Las decisiones técnicas se explican en lenguaje
-              claro y se comunican directamente con quienes usarán la solución.
+              Las decisiones técnicas se conversan con claridad y se definen considerando a las personas
+              que usarán la solución.
             </p>
             <dl class="about-values">
               <div>
@@ -662,32 +524,6 @@ const faqs = [
       </div>
     </footer>
 
-    <div class="lightbox" data-lightbox hidden>
-      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-        <div class="lightbox-head">
-          <p class="lightbox-title" id="lightbox-title">Captura ampliada</p>
-          <button
-            class="lightbox-close"
-            type="button"
-            data-lightbox-close
-            aria-label="Cerrar captura ampliada"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
-        <div class="lightbox-stage" data-lightbox-frame></div>
-        <div class="lightbox-foot">
-          <button class="carousel-arrow" type="button" data-lightbox-prev aria-label="Captura anterior">
-            <span aria-hidden="true">←</span>
-          </button>
-          <p class="carousel-counter" data-lightbox-counter aria-live="polite"></p>
-          <button class="carousel-arrow" type="button" data-lightbox-next aria-label="Captura siguiente">
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
     <script is:inline>
       (() => {
         const wordmark = document.querySelector('[data-wordmark]');
@@ -770,152 +606,5 @@ const faqs = [
       })();
     </script>
 
-    <script is:inline>
-      (() => {
-        const lightbox = document.querySelector('[data-lightbox]');
-        if (!lightbox) return;
-
-        const lbFrame = lightbox.querySelector('[data-lightbox-frame]');
-        const lbCounter = lightbox.querySelector('[data-lightbox-counter]');
-        const lbClose = lightbox.querySelector('[data-lightbox-close]');
-        const lbPrev = lightbox.querySelector('[data-lightbox-prev]');
-        const lbNext = lightbox.querySelector('[data-lightbox-next]');
-        let active = null;
-        let lastFocused = null;
-
-        const fillLightbox = () => {
-          if (!active) return;
-          const slide = active.slides[active.index];
-          const frame = slide.querySelector('.project-frame');
-          if (!frame) return;
-          lbFrame.replaceChildren(frame.cloneNode(true));
-          lbCounter.textContent = active.counter();
-          lbPrev.hidden = active.slides.length < 2;
-          lbNext.hidden = active.slides.length < 2;
-        };
-
-        const closeLightbox = () => {
-          lightbox.hidden = true;
-          document.body.classList.remove('has-lightbox');
-          active = null;
-          if (lastFocused) lastFocused.focus();
-        };
-
-        const moveLightbox = (delta) => {
-          if (!active) return;
-          active.go(active.index + delta);
-          fillLightbox();
-        };
-
-        const openLightbox = (carousel, index) => {
-          active = carousel;
-          active.go(index);
-          lastFocused = document.activeElement;
-          lightbox.hidden = false;
-          document.body.classList.add('has-lightbox');
-          fillLightbox();
-          lbClose.focus();
-        };
-
-        document.querySelectorAll('[data-carousel]').forEach((root) => {
-          const track = root.querySelector('[data-track]');
-          const slides = Array.from(track.children);
-          const counter = root.querySelector('[data-counter]');
-          const dotsWrap = root.querySelector('[data-dots]');
-          const prev = root.querySelector('[data-prev]');
-          const next = root.querySelector('[data-next]');
-          const expand = root.querySelector('[data-expand]');
-          let index = 0;
-
-          const pad = (n) => String(n).padStart(2, '0');
-          const counterText = () => `${pad(index + 1)} / ${pad(slides.length)}`;
-
-          const render = () => {
-            track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
-            slides.forEach((slide, i) => {
-              slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
-            });
-            Array.from(dotsWrap.children).forEach((dot, i) => {
-              dot.setAttribute('aria-current', i === index ? 'true' : 'false');
-            });
-            counter.textContent = counterText();
-          };
-
-          const go = (nextIndex) => {
-            if (!slides.length) return;
-            index = ((nextIndex % slides.length) + slides.length) % slides.length;
-            render();
-          };
-
-          slides.forEach((_, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'carousel-dot';
-            dot.setAttribute('aria-label', `Ir a la captura ${i + 1}`);
-            dot.addEventListener('click', () => go(i));
-            dotsWrap.appendChild(dot);
-          });
-
-          if (slides.length < 2) {
-            prev.hidden = true;
-            next.hidden = true;
-            dotsWrap.hidden = true;
-          }
-
-          prev.addEventListener('click', () => go(index - 1));
-          next.addEventListener('click', () => go(index + 1));
-
-          const api = {
-            slides,
-            go,
-            get index() {
-              return index;
-            },
-            counter: counterText,
-          };
-
-          expand.addEventListener('click', () => openLightbox(api, index));
-          render();
-        });
-
-        lbClose.addEventListener('click', closeLightbox);
-        lbPrev.addEventListener('click', () => moveLightbox(-1));
-        lbNext.addEventListener('click', () => moveLightbox(1));
-        lightbox.addEventListener('click', (event) => {
-          if (event.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (lightbox.hidden) return;
-
-          if (event.key === 'Escape') {
-            closeLightbox();
-            return;
-          }
-          if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            moveLightbox(1);
-            return;
-          }
-          if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            moveLightbox(-1);
-            return;
-          }
-          if (event.key === 'Tab') {
-            const focusables = [lbClose, lbPrev, lbNext].filter((el) => !el.hidden);
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-              event.preventDefault();
-              last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-              event.preventDefault();
-              first.focus();
-            }
-          }
-        });
-      })();
-    </script>
   </body>
 </html>

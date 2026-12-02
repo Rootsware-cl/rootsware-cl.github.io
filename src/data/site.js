@@ -7,7 +7,7 @@ export const site = {
 };
 
 export const navigation = [
-  { label: 'Qué podemos construir', href: '#soluciones' },
+  { label: 'Capacidades', href: '#soluciones' },
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Infraestructura', href: '#infraestructura' },
   { label: 'Cómo trabajamos', href: '#proceso' },
